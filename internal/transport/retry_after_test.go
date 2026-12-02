@@ -12,10 +12,10 @@ import (
 	flowrensicv1 "go.flowrensic.com/temporal-flowrensic-go-sdk/internal/gen/flowrensic/v1"
 )
 
-// FPP-140-C65: the Retry-After header of an answer 503 from what stands in
+// FPP-140-T65: the Retry-After header of an answer 503 from what stands in
 // front of Flowrensic reaches the error of the call, which reads as
 // unavailable.
-func TestFPP140C65RetryAfterReachesTheError(t *testing.T) {
+func TestFPP140T65RetryAfterReachesTheError(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Retry-After", "3")
 		w.WriteHeader(http.StatusServiceUnavailable)

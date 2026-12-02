@@ -5,10 +5,10 @@ import (
 	"testing"
 )
 
-// FPP-140-C73: past 10,000 runs the run dropped is the one heard of least
+// FPP-140-T73: past 10,000 runs the run dropped is the one heard of least
 // lately: an attempt of a run moves it to the back, so a run still at work is
 // kept.
-func TestFPP140C73PastTenThousandRunsTheLeastLatelyHeardIsDropped(t *testing.T) {
+func TestFPP140T73PastTenThousandRunsTheLeastLatelyHeardIsDropped(t *testing.T) {
 	s := startAgainstStandIn(t, &testEngine{})
 	see(s.telemetry, "at-work")
 	for i := 0; i < 9_999; i++ {

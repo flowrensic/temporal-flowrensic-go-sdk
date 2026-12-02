@@ -6,10 +6,10 @@ import (
 	"time"
 )
 
-// FPP-140-C14: a measure is counted in the bucket of the first edge it is not
+// FPP-140-T14: a measure is counted in the bucket of the first edge it is not
 // above, one above the last edge in the last bucket, and a take empties the
 // counts of its env only.
-func TestFPP140C14OwnTimeBuckets(t *testing.T) {
+func TestFPP140T14OwnTimeBuckets(t *testing.T) {
 	Spent("a", 5*time.Microsecond)
 	Spent("a", 6*time.Microsecond)
 	Spent("a", time.Millisecond)

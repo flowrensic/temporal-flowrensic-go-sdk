@@ -10,10 +10,10 @@ import (
 
 type MetricsInterceptor struct{}
 
-// FPP-140-C56: the name of a workflow interceptor is the last part of its Go
+// FPP-140-T56: the name of a workflow interceptor is the last part of its Go
 // type name or file path, and no list given sends none, which is not an empty
 // list.
-func TestFPP140C56InterceptorNames(t *testing.T) {
+func TestFPP140T56InterceptorNames(t *testing.T) {
 	for in, want := range map[string]string{
 		"*github.com/acme/app/interceptors.MetricsInterceptor": "MetricsInterceptor",
 		"interceptors.TraceInterceptor":                        "TraceInterceptor",
@@ -36,10 +36,10 @@ func TestFPP140C56InterceptorNames(t *testing.T) {
 	}
 }
 
-// FPP-140-C57: the engine's page keeps only the series named and their HELP
+// FPP-140-T57: the engine's page keeps only the series named and their HELP
 // and TYPE lines, a histogram's by its suffixed names too; no names keeps the
 // whole page.
-func TestFPP140C57OnlyNamed(t *testing.T) {
+func TestFPP140T57OnlyNamed(t *testing.T) {
 	page := "# HELP a_seconds A.\n# TYPE a_seconds histogram\na_seconds_bucket{le=\"1\"} 1\na_seconds_count 1\n# HELP b B.\n# TYPE b counter\nb 2\nc{x=\"y\"} 3\n"
 	got := onlyNamed(page, map[string]bool{"a_seconds_count": true, "c": true})
 	want := "# HELP a_seconds A.\n# TYPE a_seconds histogram\na_seconds_count 1\nc{x=\"y\"} 3\n"
@@ -54,10 +54,10 @@ func TestFPP140C57OnlyNamed(t *testing.T) {
 	}
 }
 
-// FPP-140-C57: only a refusal the server sent is an answer; an error
+// FPP-140-T57: only a refusal the server sent is an answer; an error
 // connect-go makes itself, a code that is not a refusal and any other error
 // are no answer. An interval out of 1 to 60 seconds is the default.
-func TestFPP140C57NoAnswer(t *testing.T) {
+func TestFPP140T57NoAnswer(t *testing.T) {
 	refused := connect.NewWireError(connect.CodePermissionDenied, errors.New("wrong key"))
 	if noAnswer(refused) {
 		t.Error("a refusal of the server was no answer")

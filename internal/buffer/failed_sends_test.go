@@ -91,11 +91,11 @@ func ticks(t *testing.T, b *Buffer[int], clock *testClock, f *fake, from, to int
 
 func unavailable([]int) error { return connect.NewError(connect.CodeUnavailable, nil) }
 
-// FPP-140-C64: the first four failed sends in a row are tried again at the
+// FPP-140-T64: the first four failed sends in a row are tried again at the
 // next tick; from the fifth on the wait doubles from two ticks, a random part
 // of it between half and all, at most 60 seconds; no report goes while sends
 // wait; a send that is answered clears the wait.
-func TestFPP140C64BufferWaitsLongerAfterFourFailedSends(t *testing.T) {
+func TestFPP140T64BufferWaitsLongerAfterFourFailedSends(t *testing.T) {
 	f := &fake{answer: unavailable}
 	b, clock := manual(t, f, "c64", 1)
 	for i := 0; i < 10; i++ {
@@ -175,10 +175,10 @@ func askedToWait(value string) func([]int) error {
 	}
 }
 
-// FPP-140-C65: a send answered with a Retry-After header, in seconds or as an
+// FPP-140-T65: a send answered with a Retry-After header, in seconds or as an
 // HTTP date, is not tried again before that time, and at most 5 minutes
 // later.
-func TestFPP140C65BufferKeepsToRetryAfter(t *testing.T) {
+func TestFPP140T65BufferKeepsToRetryAfter(t *testing.T) {
 	for _, one := range []struct {
 		name  string
 		value string
@@ -202,10 +202,10 @@ func TestFPP140C65BufferKeepsToRetryAfter(t *testing.T) {
 	}
 }
 
-// FPP-140-C66: a send answered with an error of Flowrensic's own, internal or
+// FPP-140-T66: a send answered with an error of Flowrensic's own, internal or
 // unknown, goes back and is sent again; one answered so five times is dropped
 // and counted.
-func TestFPP140C66BufferDropsASendFlowrensicFailedFiveTimes(t *testing.T) {
+func TestFPP140T66BufferDropsASendFlowrensicFailedFiveTimes(t *testing.T) {
 	for _, code := range []connect.Code{connect.CodeInternal, connect.CodeUnknown} {
 		t.Run(code.String(), func(t *testing.T) {
 			failures := 2
