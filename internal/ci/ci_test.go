@@ -10,7 +10,7 @@ import (
 	flowrensicv1 "go.flowrensic.com/temporal-flowrensic-go-sdk/internal/gen/flowrensic/v1"
 )
 
-// FPP-140-T60: every run status has its label in a manifest, and a CI call
+// Every run status has its label in a manifest, and a CI call
 // that failed says that Flowrensic could not be reached within its time, or
 // what it answered, the code in brackets and the message.
 func TestFPP140T60CIMessages(t *testing.T) {

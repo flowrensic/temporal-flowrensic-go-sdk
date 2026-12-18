@@ -757,14 +757,14 @@ var File_flowrensic_v1_catalog_proto protoreflect.FileDescriptor
 
 const file_flowrensic_v1_catalog_proto_rawDesc = "" +
 	"\n" +
-	"\x1bflowrensic/v1/catalog.proto\x12\rflowrensic.v1\x1a\x18flowrensic/v1/page.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x94\x01\n" +
+	"\x1bflowrensic/v1/catalog.proto\x12\rflowrensic.v1\x1a\x18flowrensic/v1/page.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xac\x01\n" +
 	"\x03Env\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x129\n" +
 	"\n" +
 	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x12\n" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\x12\x1a\n" +
-	"\brequired\x18\x05 \x01(\bR\brequired\"\xef\x01\n" +
+	"\brequired\x18\x05 \x01(\bR\brequiredJ\x04\b\x06\x10\aR\x10enforced_process\"\xef\x01\n" +
 	"\x06Server\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x15\n" +
 	"\x06env_id\x18\x02 \x01(\tR\x05envId\x12\x10\n" +

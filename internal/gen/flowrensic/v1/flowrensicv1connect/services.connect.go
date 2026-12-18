@@ -91,6 +91,12 @@ const (
 	// IngestServiceIngestQueryCountsProcedure is the fully-qualified name of the IngestService's
 	// IngestQueryCounts RPC.
 	IngestServiceIngestQueryCountsProcedure = "/flowrensic.v1.IngestService/IngestQueryCounts"
+	// IngestServiceIngestWorkflowReportsProcedure is the fully-qualified name of the IngestService's
+	// IngestWorkflowReports RPC.
+	IngestServiceIngestWorkflowReportsProcedure = "/flowrensic.v1.IngestService/IngestWorkflowReports"
+	// IngestServiceIngestStoreChecksProcedure is the fully-qualified name of the IngestService's
+	// IngestStoreChecks RPC.
+	IngestServiceIngestStoreChecksProcedure = "/flowrensic.v1.IngestService/IngestStoreChecks"
 	// QueryServiceActivityStatsProcedure is the fully-qualified name of the QueryService's
 	// ActivityStats RPC.
 	QueryServiceActivityStatsProcedure = "/flowrensic.v1.QueryService/ActivityStats"
@@ -99,9 +105,6 @@ const (
 	// QueryServiceListFindingsProcedure is the fully-qualified name of the QueryService's ListFindings
 	// RPC.
 	QueryServiceListFindingsProcedure = "/flowrensic.v1.QueryService/ListFindings"
-	// QueryServiceExportFindingsProcedure is the fully-qualified name of the QueryService's
-	// ExportFindings RPC.
-	QueryServiceExportFindingsProcedure = "/flowrensic.v1.QueryService/ExportFindings"
 	// QueryServiceCountFindingGroupsProcedure is the fully-qualified name of the QueryService's
 	// CountFindingGroups RPC.
 	QueryServiceCountFindingGroupsProcedure = "/flowrensic.v1.QueryService/CountFindingGroups"
@@ -387,6 +390,12 @@ type IngestServiceClient interface {
 	// the client interceptor.
 	IngestClientCalls(context.Context, *connect.Request[v1.IngestClientCallsRequest]) (*connect.Response[v1.IngestClientCallsResponse], error)
 	IngestQueryCounts(context.Context, *connect.Request[v1.IngestQueryCountsRequest]) (*connect.Response[v1.IngestQueryCountsResponse], error)
+	// IngestWorkflowReports takes what the workflow module of a worker saw
+	// inside runs, every kind of report in one call.
+	IngestWorkflowReports(context.Context, *connect.Request[v1.IngestWorkflowReportsRequest]) (*connect.Response[v1.IngestWorkflowReportsResponse], error)
+	// IngestStoreChecks takes the checks an app made of its runs against a
+	// second store it writes to. A bad check rejects the whole call.
+	IngestStoreChecks(context.Context, *connect.Request[v1.IngestStoreChecksRequest]) (*connect.Response[v1.IngestStoreChecksResponse], error)
 }
 
 // NewIngestServiceClient constructs a client for the flowrensic.v1.IngestService service. By
@@ -478,6 +487,18 @@ func NewIngestServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(ingestServiceMethods.ByName("IngestQueryCounts")),
 			connect.WithClientOptions(opts...),
 		),
+		ingestWorkflowReports: connect.NewClient[v1.IngestWorkflowReportsRequest, v1.IngestWorkflowReportsResponse](
+			httpClient,
+			baseURL+IngestServiceIngestWorkflowReportsProcedure,
+			connect.WithSchema(ingestServiceMethods.ByName("IngestWorkflowReports")),
+			connect.WithClientOptions(opts...),
+		),
+		ingestStoreChecks: connect.NewClient[v1.IngestStoreChecksRequest, v1.IngestStoreChecksResponse](
+			httpClient,
+			baseURL+IngestServiceIngestStoreChecksProcedure,
+			connect.WithSchema(ingestServiceMethods.ByName("IngestStoreChecks")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -496,6 +517,8 @@ type ingestServiceClient struct {
 	ingestDeployStage         *connect.Client[v1.IngestDeployStageRequest, v1.IngestDeployStageResponse]
 	ingestClientCalls         *connect.Client[v1.IngestClientCallsRequest, v1.IngestClientCallsResponse]
 	ingestQueryCounts         *connect.Client[v1.IngestQueryCountsRequest, v1.IngestQueryCountsResponse]
+	ingestWorkflowReports     *connect.Client[v1.IngestWorkflowReportsRequest, v1.IngestWorkflowReportsResponse]
+	ingestStoreChecks         *connect.Client[v1.IngestStoreChecksRequest, v1.IngestStoreChecksResponse]
 }
 
 // IngestActivityEvents calls flowrensic.v1.IngestService.IngestActivityEvents.
@@ -563,6 +586,16 @@ func (c *ingestServiceClient) IngestQueryCounts(ctx context.Context, req *connec
 	return c.ingestQueryCounts.CallUnary(ctx, req)
 }
 
+// IngestWorkflowReports calls flowrensic.v1.IngestService.IngestWorkflowReports.
+func (c *ingestServiceClient) IngestWorkflowReports(ctx context.Context, req *connect.Request[v1.IngestWorkflowReportsRequest]) (*connect.Response[v1.IngestWorkflowReportsResponse], error) {
+	return c.ingestWorkflowReports.CallUnary(ctx, req)
+}
+
+// IngestStoreChecks calls flowrensic.v1.IngestService.IngestStoreChecks.
+func (c *ingestServiceClient) IngestStoreChecks(ctx context.Context, req *connect.Request[v1.IngestStoreChecksRequest]) (*connect.Response[v1.IngestStoreChecksResponse], error) {
+	return c.ingestStoreChecks.CallUnary(ctx, req)
+}
+
 // IngestServiceHandler is an implementation of the flowrensic.v1.IngestService service.
 type IngestServiceHandler interface {
 	// IngestActivityEvents takes a batch from a worker interceptor. A bad event
@@ -595,6 +628,12 @@ type IngestServiceHandler interface {
 	// the client interceptor.
 	IngestClientCalls(context.Context, *connect.Request[v1.IngestClientCallsRequest]) (*connect.Response[v1.IngestClientCallsResponse], error)
 	IngestQueryCounts(context.Context, *connect.Request[v1.IngestQueryCountsRequest]) (*connect.Response[v1.IngestQueryCountsResponse], error)
+	// IngestWorkflowReports takes what the workflow module of a worker saw
+	// inside runs, every kind of report in one call.
+	IngestWorkflowReports(context.Context, *connect.Request[v1.IngestWorkflowReportsRequest]) (*connect.Response[v1.IngestWorkflowReportsResponse], error)
+	// IngestStoreChecks takes the checks an app made of its runs against a
+	// second store it writes to. A bad check rejects the whole call.
+	IngestStoreChecks(context.Context, *connect.Request[v1.IngestStoreChecksRequest]) (*connect.Response[v1.IngestStoreChecksResponse], error)
 }
 
 // NewIngestServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -682,6 +721,18 @@ func NewIngestServiceHandler(svc IngestServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(ingestServiceMethods.ByName("IngestQueryCounts")),
 		connect.WithHandlerOptions(opts...),
 	)
+	ingestServiceIngestWorkflowReportsHandler := connect.NewUnaryHandler(
+		IngestServiceIngestWorkflowReportsProcedure,
+		svc.IngestWorkflowReports,
+		connect.WithSchema(ingestServiceMethods.ByName("IngestWorkflowReports")),
+		connect.WithHandlerOptions(opts...),
+	)
+	ingestServiceIngestStoreChecksHandler := connect.NewUnaryHandler(
+		IngestServiceIngestStoreChecksProcedure,
+		svc.IngestStoreChecks,
+		connect.WithSchema(ingestServiceMethods.ByName("IngestStoreChecks")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/flowrensic.v1.IngestService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case IngestServiceIngestActivityEventsProcedure:
@@ -710,6 +761,10 @@ func NewIngestServiceHandler(svc IngestServiceHandler, opts ...connect.HandlerOp
 			ingestServiceIngestClientCallsHandler.ServeHTTP(w, r)
 		case IngestServiceIngestQueryCountsProcedure:
 			ingestServiceIngestQueryCountsHandler.ServeHTTP(w, r)
+		case IngestServiceIngestWorkflowReportsProcedure:
+			ingestServiceIngestWorkflowReportsHandler.ServeHTTP(w, r)
+		case IngestServiceIngestStoreChecksProcedure:
+			ingestServiceIngestStoreChecksHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -771,18 +826,23 @@ func (UnimplementedIngestServiceHandler) IngestQueryCounts(context.Context, *con
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("flowrensic.v1.IngestService.IngestQueryCounts is not implemented"))
 }
 
+func (UnimplementedIngestServiceHandler) IngestWorkflowReports(context.Context, *connect.Request[v1.IngestWorkflowReportsRequest]) (*connect.Response[v1.IngestWorkflowReportsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("flowrensic.v1.IngestService.IngestWorkflowReports is not implemented"))
+}
+
+func (UnimplementedIngestServiceHandler) IngestStoreChecks(context.Context, *connect.Request[v1.IngestStoreChecksRequest]) (*connect.Response[v1.IngestStoreChecksResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("flowrensic.v1.IngestService.IngestStoreChecks is not implemented"))
+}
+
 // QueryServiceClient is a client for the flowrensic.v1.QueryService service.
 type QueryServiceClient interface {
 	ActivityStats(context.Context, *connect.Request[v1.ActivityStatsRequest]) (*connect.Response[v1.ActivityStatsResponse], error)
 	ListRuns(context.Context, *connect.Request[v1.ListRunsRequest]) (*connect.Response[v1.ListRunsResponse], error)
 	ListFindings(context.Context, *connect.Request[v1.ListFindingsRequest]) (*connect.Response[v1.ListFindingsResponse], error)
-	// ExportFindings answers the findings ListFindings answers for the same
-	// request, in the finding format of FPP-165.
-	ExportFindings(context.Context, *connect.Request[v1.ExportFindingsRequest]) (*connect.Response[v1.ExportFindingsResponse], error)
 	// CountFindingGroups is the groups of the Findings page, each with its
-	// classes, its count and its worst severity (FPP-112-R33).
+	// classes, its count and its worst severity.
 	CountFindingGroups(context.Context, *connect.Request[v1.CountFindingGroupsRequest]) (*connect.Response[v1.CountFindingGroupsResponse], error)
-	// ListAlerts answers the current alerts of FPP-121, newest first.
+	// ListAlerts answers the current alerts, newest first.
 	ListAlerts(context.Context, *connect.Request[v1.ListAlertsRequest]) (*connect.Response[v1.ListAlertsResponse], error)
 	EngineMetrics(context.Context, *connect.Request[v1.EngineMetricsRequest]) (*connect.Response[v1.EngineMetricsResponse], error)
 	UpdateRejections(context.Context, *connect.Request[v1.UpdateRejectionsRequest]) (*connect.Response[v1.UpdateRejectionsResponse], error)
@@ -830,12 +890,12 @@ type QueryServiceClient interface {
 	// GetFinding is one stored finding by its id, not found when none is.
 	GetFinding(context.Context, *connect.Request[v1.GetFindingRequest]) (*connect.Response[v1.GetFindingResponse], error)
 	// SilenceFinding puts a mark on a finding, to silence it as expected
-	// behaviour (FPP-305). The mark is kept in the blob backend, not in the
+	// behaviour. The mark is kept in the blob backend, not in the
 	// database, and silences every finding it matches, stored or to come.
 	SilenceFinding(context.Context, *connect.Request[v1.SilenceFindingRequest]) (*connect.Response[v1.SilenceFindingResponse], error)
 	// UnsilenceFinding deletes from the blob backend every mark that matches a
 	// finding, so the findings of those marks are no longer silenced, unless
-	// another mark still matches them (FPP-305-R09).
+	// another mark still matches them.
 	UnsilenceFinding(context.Context, *connect.Request[v1.UnsilenceFindingRequest]) (*connect.Response[v1.UnsilenceFindingResponse], error)
 	// ListFindingEpisodes is the episodes of a finding, newest first.
 	ListFindingEpisodes(context.Context, *connect.Request[v1.ListFindingEpisodesRequest]) (*connect.Response[v1.ListFindingEpisodesResponse], error)
@@ -883,12 +943,6 @@ func NewQueryServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			httpClient,
 			baseURL+QueryServiceListFindingsProcedure,
 			connect.WithSchema(queryServiceMethods.ByName("ListFindings")),
-			connect.WithClientOptions(opts...),
-		),
-		exportFindings: connect.NewClient[v1.ExportFindingsRequest, v1.ExportFindingsResponse](
-			httpClient,
-			baseURL+QueryServiceExportFindingsProcedure,
-			connect.WithSchema(queryServiceMethods.ByName("ExportFindings")),
 			connect.WithClientOptions(opts...),
 		),
 		countFindingGroups: connect.NewClient[v1.CountFindingGroupsRequest, v1.CountFindingGroupsResponse](
@@ -1091,7 +1145,6 @@ type queryServiceClient struct {
 	activityStats             *connect.Client[v1.ActivityStatsRequest, v1.ActivityStatsResponse]
 	listRuns                  *connect.Client[v1.ListRunsRequest, v1.ListRunsResponse]
 	listFindings              *connect.Client[v1.ListFindingsRequest, v1.ListFindingsResponse]
-	exportFindings            *connect.Client[v1.ExportFindingsRequest, v1.ExportFindingsResponse]
 	countFindingGroups        *connect.Client[v1.CountFindingGroupsRequest, v1.CountFindingGroupsResponse]
 	listAlerts                *connect.Client[v1.ListAlertsRequest, v1.ListAlertsResponse]
 	engineMetrics             *connect.Client[v1.EngineMetricsRequest, v1.EngineMetricsResponse]
@@ -1139,11 +1192,6 @@ func (c *queryServiceClient) ListRuns(ctx context.Context, req *connect.Request[
 // ListFindings calls flowrensic.v1.QueryService.ListFindings.
 func (c *queryServiceClient) ListFindings(ctx context.Context, req *connect.Request[v1.ListFindingsRequest]) (*connect.Response[v1.ListFindingsResponse], error) {
 	return c.listFindings.CallUnary(ctx, req)
-}
-
-// ExportFindings calls flowrensic.v1.QueryService.ExportFindings.
-func (c *queryServiceClient) ExportFindings(ctx context.Context, req *connect.Request[v1.ExportFindingsRequest]) (*connect.Response[v1.ExportFindingsResponse], error) {
-	return c.exportFindings.CallUnary(ctx, req)
 }
 
 // CountFindingGroups calls flowrensic.v1.QueryService.CountFindingGroups.
@@ -1311,13 +1359,10 @@ type QueryServiceHandler interface {
 	ActivityStats(context.Context, *connect.Request[v1.ActivityStatsRequest]) (*connect.Response[v1.ActivityStatsResponse], error)
 	ListRuns(context.Context, *connect.Request[v1.ListRunsRequest]) (*connect.Response[v1.ListRunsResponse], error)
 	ListFindings(context.Context, *connect.Request[v1.ListFindingsRequest]) (*connect.Response[v1.ListFindingsResponse], error)
-	// ExportFindings answers the findings ListFindings answers for the same
-	// request, in the finding format of FPP-165.
-	ExportFindings(context.Context, *connect.Request[v1.ExportFindingsRequest]) (*connect.Response[v1.ExportFindingsResponse], error)
 	// CountFindingGroups is the groups of the Findings page, each with its
-	// classes, its count and its worst severity (FPP-112-R33).
+	// classes, its count and its worst severity.
 	CountFindingGroups(context.Context, *connect.Request[v1.CountFindingGroupsRequest]) (*connect.Response[v1.CountFindingGroupsResponse], error)
-	// ListAlerts answers the current alerts of FPP-121, newest first.
+	// ListAlerts answers the current alerts, newest first.
 	ListAlerts(context.Context, *connect.Request[v1.ListAlertsRequest]) (*connect.Response[v1.ListAlertsResponse], error)
 	EngineMetrics(context.Context, *connect.Request[v1.EngineMetricsRequest]) (*connect.Response[v1.EngineMetricsResponse], error)
 	UpdateRejections(context.Context, *connect.Request[v1.UpdateRejectionsRequest]) (*connect.Response[v1.UpdateRejectionsResponse], error)
@@ -1365,12 +1410,12 @@ type QueryServiceHandler interface {
 	// GetFinding is one stored finding by its id, not found when none is.
 	GetFinding(context.Context, *connect.Request[v1.GetFindingRequest]) (*connect.Response[v1.GetFindingResponse], error)
 	// SilenceFinding puts a mark on a finding, to silence it as expected
-	// behaviour (FPP-305). The mark is kept in the blob backend, not in the
+	// behaviour. The mark is kept in the blob backend, not in the
 	// database, and silences every finding it matches, stored or to come.
 	SilenceFinding(context.Context, *connect.Request[v1.SilenceFindingRequest]) (*connect.Response[v1.SilenceFindingResponse], error)
 	// UnsilenceFinding deletes from the blob backend every mark that matches a
 	// finding, so the findings of those marks are no longer silenced, unless
-	// another mark still matches them (FPP-305-R09).
+	// another mark still matches them.
 	UnsilenceFinding(context.Context, *connect.Request[v1.UnsilenceFindingRequest]) (*connect.Response[v1.UnsilenceFindingResponse], error)
 	// ListFindingEpisodes is the episodes of a finding, newest first.
 	ListFindingEpisodes(context.Context, *connect.Request[v1.ListFindingEpisodesRequest]) (*connect.Response[v1.ListFindingEpisodesResponse], error)
@@ -1414,12 +1459,6 @@ func NewQueryServiceHandler(svc QueryServiceHandler, opts ...connect.HandlerOpti
 		QueryServiceListFindingsProcedure,
 		svc.ListFindings,
 		connect.WithSchema(queryServiceMethods.ByName("ListFindings")),
-		connect.WithHandlerOptions(opts...),
-	)
-	queryServiceExportFindingsHandler := connect.NewUnaryHandler(
-		QueryServiceExportFindingsProcedure,
-		svc.ExportFindings,
-		connect.WithSchema(queryServiceMethods.ByName("ExportFindings")),
 		connect.WithHandlerOptions(opts...),
 	)
 	queryServiceCountFindingGroupsHandler := connect.NewUnaryHandler(
@@ -1622,8 +1661,6 @@ func NewQueryServiceHandler(svc QueryServiceHandler, opts ...connect.HandlerOpti
 			queryServiceListRunsHandler.ServeHTTP(w, r)
 		case QueryServiceListFindingsProcedure:
 			queryServiceListFindingsHandler.ServeHTTP(w, r)
-		case QueryServiceExportFindingsProcedure:
-			queryServiceExportFindingsHandler.ServeHTTP(w, r)
 		case QueryServiceCountFindingGroupsProcedure:
 			queryServiceCountFindingGroupsHandler.ServeHTTP(w, r)
 		case QueryServiceListAlertsProcedure:
@@ -1707,10 +1744,6 @@ func (UnimplementedQueryServiceHandler) ListRuns(context.Context, *connect.Reque
 
 func (UnimplementedQueryServiceHandler) ListFindings(context.Context, *connect.Request[v1.ListFindingsRequest]) (*connect.Response[v1.ListFindingsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("flowrensic.v1.QueryService.ListFindings is not implemented"))
-}
-
-func (UnimplementedQueryServiceHandler) ExportFindings(context.Context, *connect.Request[v1.ExportFindingsRequest]) (*connect.Response[v1.ExportFindingsResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("flowrensic.v1.QueryService.ExportFindings is not implemented"))
 }
 
 func (UnimplementedQueryServiceHandler) CountFindingGroups(context.Context, *connect.Request[v1.CountFindingGroupsRequest]) (*connect.Response[v1.CountFindingGroupsResponse], error) {

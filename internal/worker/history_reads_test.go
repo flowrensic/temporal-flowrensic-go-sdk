@@ -56,7 +56,7 @@ func readsOver(s started, engine *testEngine, at func(int), runID string, from, 
 	return out
 }
 
-// FPP-140-T69: a run whose describe finds its history unchanged waits twice
+// A run whose describe finds its history unchanged waits twice
 // as long before the next describe, from 2 ticks up to 60 seconds; an attempt
 // of the run and a history that grew end the wait; the shutdown reads every
 // run, waiting or not.
@@ -96,7 +96,7 @@ func TestFPP140T69AnUnchangedRunIsReadLessOften(t *testing.T) {
 	}
 }
 
-// FPP-140-T70: a history whose size the engine gives as over 3 MiB, or whose
+// A history whose size the engine gives as over 3 MiB, or whose
 // encoded bytes are over 3 MiB, is not sent, and the run is given up: it is
 // not read again, and an attempt of it later does not bring it back.
 func TestFPP140T70AHistoryOverThreeMiBIsNotSent(t *testing.T) {
@@ -127,7 +127,7 @@ func TestFPP140T70AHistoryOverThreeMiBIsNotSent(t *testing.T) {
 	}
 }
 
-// FPP-140-T71: a run whose history Flowrensic refuses as resource exhausted
+// A run whose history Flowrensic refuses as resource exhausted
 // is given up: it is not read again, and an attempt of it later does not
 // bring it back.
 func TestFPP140T71ARunRefusedAsTooLargeIsGivenUp(t *testing.T) {
@@ -149,7 +149,7 @@ func TestFPP140T71ARunRefusedAsTooLargeIsGivenUp(t *testing.T) {
 	}
 }
 
-// FPP-140-T72: at most 10,000 runs are given up, the oldest forgotten first.
+// At most 10,000 runs are given up, the oldest forgotten first.
 func TestFPP140T72TenThousandRunsAreGivenUpAtMost(t *testing.T) {
 	s := startAgainstStandIn(t, &testEngine{})
 	sink := s.telemetry.sink

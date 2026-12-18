@@ -1081,7 +1081,7 @@ func (x *ListReplayRequestsResponse) GetPage() *PageResponse {
 
 // ReplaySetCount is how many histories the replay set of one workflow type
 // and env holds now, as ListReplayHistories would answer it with no code
-// version, FPP-134.
+// version.
 type ReplaySetCount struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	WorkflowType string                 `protobuf:"bytes,1,opt,name=workflow_type,json=workflowType,proto3" json:"workflow_type,omitempty"`
@@ -1165,10 +1165,10 @@ type ListReplaySetsRequest struct {
 	// The page of the list asked for.
 	Page *PageRequest `protobuf:"bytes,1,opt,name=page,proto3" json:"page,omitempty"`
 	// env keeps only the counts of that env, matched in any case. Empty is
-	// every env, FPP-134-R09.
+	// every env.
 	Env string `protobuf:"bytes,2,opt,name=env,proto3" json:"env,omitempty"`
 	// worker_name keeps only the types that worker runs, matched as written,
-	// in the env when env is set. Empty is every type, FPP-134-R09.
+	// in the env when env is set. Empty is every type.
 	WorkerName    string `protobuf:"bytes,3,opt,name=worker_name,json=workerName,proto3" json:"worker_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1435,8 +1435,7 @@ type GetReplaySetRequest struct {
 	// The page of the list asked for.
 	Page *PageRequest `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
 	// env keeps only the histories, the runs left out and the runs in
-	// quarantine of that env, matched in any case. Empty is every env,
-	// FPP-134-R09.
+	// quarantine of that env, matched in any case. Empty is every env.
 	Env           string `protobuf:"bytes,3,opt,name=env,proto3" json:"env,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

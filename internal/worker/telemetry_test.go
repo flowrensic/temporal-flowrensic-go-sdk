@@ -10,7 +10,7 @@ import (
 
 type MetricsInterceptor struct{}
 
-// FPP-140-T56: the name of a workflow interceptor is the last part of its Go
+// The name of a workflow interceptor is the last part of its Go
 // type name or file path, and no list given sends none, which is not an empty
 // list.
 func TestFPP140T56InterceptorNames(t *testing.T) {
@@ -36,7 +36,7 @@ func TestFPP140T56InterceptorNames(t *testing.T) {
 	}
 }
 
-// FPP-140-T57: the engine's page keeps only the series named and their HELP
+// The engine's page keeps only the series named and their HELP
 // and TYPE lines, a histogram's by its suffixed names too; no names keeps the
 // whole page.
 func TestFPP140T57OnlyNamed(t *testing.T) {
@@ -54,7 +54,7 @@ func TestFPP140T57OnlyNamed(t *testing.T) {
 	}
 }
 
-// FPP-140-T57: only a refusal the server sent is an answer; an error
+// Only a refusal the server sent is an answer; an error
 // connect-go makes itself, a code that is not a refusal and any other error
 // are no answer. An interval out of 1 to 60 seconds is the default.
 func TestFPP140T57NoAnswer(t *testing.T) {

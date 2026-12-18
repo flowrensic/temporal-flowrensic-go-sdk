@@ -12,7 +12,7 @@ import (
 	flowrensicv1 "go.flowrensic.com/temporal-flowrensic-go-sdk/internal/gen/flowrensic/v1"
 )
 
-// FPP-140-T65: the Retry-After header of an answer 503 from what stands in
+// The Retry-After header of an answer 503 from what stands in
 // front of Flowrensic reaches the error of the call, which reads as
 // unavailable.
 func TestFPP140T65RetryAfterReachesTheError(t *testing.T) {

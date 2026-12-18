@@ -8,7 +8,7 @@ import (
 	"go.temporal.io/api/serviceerror"
 )
 
-// FPP-140-T59: a failed call carries the canonical gRPC code name when its
+// A failed call carries the canonical gRPC code name when its
 // error has a gRPC status, and the Go type name otherwise; it ended on its
 // deadline for DEADLINE_EXCEEDED, and for CANCELLED only while the caller's
 // context is not done.

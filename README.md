@@ -19,6 +19,4 @@ Flowrensic runs beside your durable workflow engine and finds problems in your w
 
 ## Install
 
-```sh
-go get go.flowrensic.com/temporal-flowrensic-go-sdk
-```
+    go get go.flowrensic.com/temporal-flowrensic-go-sdk

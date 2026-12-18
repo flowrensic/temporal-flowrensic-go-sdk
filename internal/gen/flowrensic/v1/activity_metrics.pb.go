@@ -510,7 +510,7 @@ type IngestActivityEventsRequest struct {
 	Sender     string `protobuf:"bytes,4,opt,name=sender,proto3" json:"sender,omitempty"`
 	SendNumber int64  `protobuf:"varint,5,opt,name=send_number,json=sendNumber,proto3" json:"send_number,omitempty"`
 	// The name the worker was given when it started, the same for every copy
-	// of the same worker, FPP-011-R06. Empty: the worker has no name.
+	// of the same worker. Empty: the worker has no name.
 	WorkerName    string `protobuf:"bytes,6,opt,name=worker_name,json=workerName,proto3" json:"worker_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

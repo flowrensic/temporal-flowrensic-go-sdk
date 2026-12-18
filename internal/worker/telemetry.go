@@ -266,6 +266,7 @@ func Start(ctx context.Context, options Options) (*Telemetry, error) {
 	c.sink = &seeingSink{inner: c.inner, client: c, seen: map[string]*list.Element{}, order: list.New()}
 
 	res, err := c.handshake(ctx)
+	// The configured strategy on no answer, keep trying by default.
 	strategy := options.NoAnswer
 	switch {
 	case err == nil:

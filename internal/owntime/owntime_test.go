@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// FPP-140-T14: a measure is counted in the bucket of the first edge it is not
+// A measure is counted in the bucket of the first edge it is not
 // above, one above the last edge in the last bucket, and a take empties the
 // counts of its env only.
 func TestFPP140T14OwnTimeBuckets(t *testing.T) {

@@ -68,7 +68,7 @@ func (f *fake) sizes() []int {
 
 var quiet = Options{BatchSize: 1_000_000, FlushInterval: time.Hour}
 
-// FPP-140-T15: at the count limit nothing is dropped, one past it drops the
+// At the count limit nothing is dropped, one past it drops the
 // oldest and counts it; a backlog leaves in batches of at most the batch
 // maximum, one send at a time; at the byte limit the oldest goes.
 func TestFPP140T15BufferLimits(t *testing.T) {
@@ -111,7 +111,7 @@ func TestFPP140T15BufferLimits(t *testing.T) {
 	_ = bytes.Close(ctx)
 }
 
-// FPP-140-T16: a send answered unavailable is kept whole and sent again first
+// A send answered unavailable is kept whole and sent again first
 // with the same sender and number, and the limit drops only newer records; a
 // send refused with permission denied is dropped and counted; a send given up
 // at its timeout is counted and sent again.
@@ -174,7 +174,7 @@ func TestFPP140T16BufferSendsAgain(t *testing.T) {
 	_ = s.Close(ctx)
 }
 
-// FPP-140-T17: a report goes when a count changed, with what was counted
+// A report goes when a count changed, with what was counted
 // since the last answered report and the own time of the env of the buffer;
 // none goes when nothing changed; close drops what still waits and reports it.
 func TestFPP140T17BufferReports(t *testing.T) {
@@ -208,7 +208,7 @@ func TestFPP140T17BufferReports(t *testing.T) {
 	close(f.hold)
 }
 
-// FPP-140-T15: ApproxSize counts two bytes per character of a text.
+// ApproxSize counts two bytes per character of a text.
 func TestFPP140T15ApproxSize(t *testing.T) {
 	short := &flowrensicv1.ActivityAttempt{WorkflowType: "a", StartedAt: timestamppb.Now()}
 	long := &flowrensicv1.ActivityAttempt{WorkflowType: "ab", StartedAt: timestamppb.Now()}

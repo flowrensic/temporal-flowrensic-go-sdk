@@ -58,7 +58,7 @@ func (*GetLoadRequest) Descriptor() ([]byte, []int) {
 	return file_flowrensic_v1_load_proto_rawDescGZIP(), []int{0}
 }
 
-// The share of its capacity one job uses, FPP-138-R14.
+// The share of its capacity one job uses.
 type JobLoad struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Task  string                 `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
@@ -179,15 +179,13 @@ func (x *ServerShare) GetPercent() float64 {
 	return 0
 }
 
-// A signal of a server that is busy now, over the window of the slowing,
-// FPP-135-R27.
+// A signal of a server that is busy now, over the window of the slowing.
 type BusySignal struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Server string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`
 	// signal is cpu, pool_wait, connections_refused, connections,
 	// active_queries, lock_waiting, slow_queries, or temporal_calls for a
-	// namespace whose pulling the limit of calls to Temporal holds back,
-	// FPP-139-R22.
+	// namespace whose pulling the limit of calls to Temporal holds back.
 	Signal string `protobuf:"bytes,2,opt,name=signal,proto3" json:"signal,omitempty"`
 	// pool is the pool of pool_wait and connections_refused, the namespace of
 	// temporal_calls, empty for the others.
@@ -299,7 +297,7 @@ type GetLoadResponse struct {
 	RequestsPercent *float64 `protobuf:"fixed64,6,opt,name=requests_percent,json=requestsPercent,proto3,oneof" json:"requests_percent,omitempty"`
 	// requests is the share of the requests of each server that has one.
 	Requests []*ServerShare `protobuf:"bytes,7,rep,name=requests,proto3" json:"requests,omitempty"`
-	// slowed says whether any server slows its own jobs now, FPP-135-R27.
+	// slowed says whether any server slows its own jobs now.
 	Slowed bool `protobuf:"varint,8,opt,name=slowed,proto3" json:"slowed,omitempty"`
 	// busy is each busy signal of each server.
 	Busy []*BusySignal `protobuf:"bytes,9,rep,name=busy,proto3" json:"busy,omitempty"`
@@ -309,14 +307,14 @@ type GetLoadResponse struct {
 	// database is the reading of the server of that share.
 	Database *DatabaseLoad `protobuf:"bytes,11,opt,name=database,proto3" json:"database,omitempty"`
 	// refused is the connections Postgres refused to each pool of each
-	// server since it started, FPP-135-R28.
+	// server since it started.
 	Refused []*RefusedConnections `protobuf:"bytes,12,rep,name=refused,proto3" json:"refused,omitempty"`
 	// rate_limited is how often Temporal answered the calls of each server to
-	// each namespace with its rate limit since the server started, FPP-139-R20.
+	// each namespace with its rate limit since the server started.
 	// A namespace never answered so has no row.
 	RateLimited []*TemporalRateLimited `protobuf:"bytes,13,rep,name=rate_limited,json=rateLimited,proto3" json:"rate_limited,omitempty"`
-	// catch_up_held is each reason that holds the catch-up of each server now,
-	// FPP-138-R21: each busy signal, and each value that would start shedding
+	// catch_up_held is each reason that holds the catch-up of each server now:
+	// each busy signal, and each value that would start shedding
 	// and stayed over its limit for the hold while: memory in percent of the
 	// memory limit, calls_running in requests running of the kind of request
 	// in pool, and the others in the unit of busy. slows is false. Empty while
@@ -455,7 +453,7 @@ func (x *GetLoadResponse) GetCatchUpHeld() []*BusySignal {
 }
 
 // How often Temporal answered the calls of one server to one namespace with
-// its rate limit, resource exhausted, since the server started, FPP-139-R20.
+// its rate limit, resource exhausted, since the server started.
 type TemporalRateLimited struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	Server    string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`
@@ -527,7 +525,7 @@ func (x *TemporalRateLimited) GetGaveUp() int64 {
 }
 
 // The connections Postgres refused to one pool of one server since the
-// server started, FPP-135-R28.
+// server started.
 type RefusedConnections struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Server string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`
@@ -589,7 +587,7 @@ func (x *RefusedConnections) GetCount() int64 {
 	return 0
 }
 
-// The database as one server read it, FPP-138-R17 and R18.
+// The database as one server read it.
 type DatabaseLoad struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Server string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`

@@ -287,7 +287,7 @@ func (x *IngestClientCallsResponse) GetAccepted() int32 {
 }
 
 // QueryCount is how many queries of one name the workers of one workflow type
-// answered in one minute, FPP-011-R02.
+// answered in one minute.
 type QueryCount struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// namespace is the name of the Temporal namespace of the worker, found by

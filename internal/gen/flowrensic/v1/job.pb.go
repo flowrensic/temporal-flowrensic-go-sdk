@@ -22,7 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// RunJobRequest names one background job, FPP-136.
+// RunJobRequest names one background job.
 type RunJobRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// job is the name of the job's task lock, such as puller or findings.

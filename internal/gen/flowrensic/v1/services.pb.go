@@ -24,12 +24,12 @@ var File_flowrensic_v1_services_proto protoreflect.FileDescriptor
 
 const file_flowrensic_v1_services_proto_rawDesc = "" +
 	"\n" +
-	"\x1cflowrensic/v1/services.proto\x12\rflowrensic.v1\x1a$flowrensic/v1/activity_metrics.proto\x1a\x1bflowrensic/v1/catalog.proto\x1a\x1cflowrensic/v1/catch_up.proto\x1a flowrensic/v1/client_calls.proto\x1a\x18flowrensic/v1/cost.proto\x1a\x1aflowrensic/v1/deploy.proto\x1a!flowrensic/v1/ephemeral_run.proto\x1a\x1bflowrensic/v1/finding.proto\x1a\x17flowrensic/v1/job.proto\x1a\x18flowrensic/v1/load.proto\x1a\x1fflowrensic/v1/remediation.proto\x1a\x1aflowrensic/v1/replay.proto\x1a!flowrensic/v1/server_config.proto\x1a\x1fflowrensic/v1/stored_data.proto\x1a$flowrensic/v1/workflow_history.proto\x1a\"flowrensic/v1/workflow_types.proto2\x82\x03\n" +
+	"\x1cflowrensic/v1/services.proto\x12\rflowrensic.v1\x1a$flowrensic/v1/activity_metrics.proto\x1a\x1bflowrensic/v1/catalog.proto\x1a\x1cflowrensic/v1/catch_up.proto\x1a flowrensic/v1/client_calls.proto\x1a\x18flowrensic/v1/cost.proto\x1a\x1aflowrensic/v1/deploy.proto\x1a!flowrensic/v1/ephemeral_run.proto\x1a\x1bflowrensic/v1/finding.proto\x1a\x17flowrensic/v1/job.proto\x1a\x18flowrensic/v1/load.proto\x1a\x1fflowrensic/v1/remediation.proto\x1a\x1aflowrensic/v1/replay.proto\x1a!flowrensic/v1/server_config.proto\x1a flowrensic/v1/store_checks.proto\x1a\x1fflowrensic/v1/stored_data.proto\x1a$flowrensic/v1/workflow_history.proto\x1a$flowrensic/v1/workflow_reports.proto\x1a\"flowrensic/v1/workflow_types.proto2\x82\x03\n" +
 	"\x0eCatalogService\x12h\n" +
 	"\x11RegisterNamespace\x12'.flowrensic.v1.RegisterNamespaceRequest\x1a(.flowrensic.v1.RegisterNamespaceResponse\"\x00\x12M\n" +
 	"\bListEnvs\x12\x1e.flowrensic.v1.ListEnvsRequest\x1a\x1f.flowrensic.v1.ListEnvsResponse\"\x00\x12V\n" +
 	"\vListServers\x12!.flowrensic.v1.ListServersRequest\x1a\".flowrensic.v1.ListServersResponse\"\x00\x12_\n" +
-	"\x0eListNamespaces\x12$.flowrensic.v1.ListNamespacesRequest\x1a%.flowrensic.v1.ListNamespacesResponse\"\x002\x84\v\n" +
+	"\x0eListNamespaces\x12$.flowrensic.v1.ListNamespacesRequest\x1a%.flowrensic.v1.ListNamespacesResponse\"\x002\xe4\f\n" +
 	"\rIngestService\x12q\n" +
 	"\x14IngestActivityEvents\x12*.flowrensic.v1.IngestActivityEventsRequest\x1a+.flowrensic.v1.IngestActivityEventsResponse\"\x00\x12\\\n" +
 	"\rIngestHistory\x12#.flowrensic.v1.IngestHistoryRequest\x1a$.flowrensic.v1.IngestHistoryResponse\"\x00\x12n\n" +
@@ -45,12 +45,13 @@ const file_flowrensic_v1_services_proto_rawDesc = "" +
 	"OldWorkers\x12 .flowrensic.v1.OldWorkersRequest\x1a!.flowrensic.v1.OldWorkersResponse\"\x00\x12h\n" +
 	"\x11IngestDeployStage\x12'.flowrensic.v1.IngestDeployStageRequest\x1a(.flowrensic.v1.IngestDeployStageResponse\"\x00\x12h\n" +
 	"\x11IngestClientCalls\x12'.flowrensic.v1.IngestClientCallsRequest\x1a(.flowrensic.v1.IngestClientCallsResponse\"\x00\x12h\n" +
-	"\x11IngestQueryCounts\x12'.flowrensic.v1.IngestQueryCountsRequest\x1a(.flowrensic.v1.IngestQueryCountsResponse\"\x002\xb4\x1c\n" +
+	"\x11IngestQueryCounts\x12'.flowrensic.v1.IngestQueryCountsRequest\x1a(.flowrensic.v1.IngestQueryCountsResponse\"\x00\x12t\n" +
+	"\x15IngestWorkflowReports\x12+.flowrensic.v1.IngestWorkflowReportsRequest\x1a,.flowrensic.v1.IngestWorkflowReportsResponse\"\x00\x12h\n" +
+	"\x11IngestStoreChecks\x12'.flowrensic.v1.IngestStoreChecksRequest\x1a(.flowrensic.v1.IngestStoreChecksResponse\"\x002\xd3\x1b\n" +
 	"\fQueryService\x12\\\n" +
 	"\rActivityStats\x12#.flowrensic.v1.ActivityStatsRequest\x1a$.flowrensic.v1.ActivityStatsResponse\"\x00\x12M\n" +
 	"\bListRuns\x12\x1e.flowrensic.v1.ListRunsRequest\x1a\x1f.flowrensic.v1.ListRunsResponse\"\x00\x12Y\n" +
-	"\fListFindings\x12\".flowrensic.v1.ListFindingsRequest\x1a#.flowrensic.v1.ListFindingsResponse\"\x00\x12_\n" +
-	"\x0eExportFindings\x12$.flowrensic.v1.ExportFindingsRequest\x1a%.flowrensic.v1.ExportFindingsResponse\"\x00\x12k\n" +
+	"\fListFindings\x12\".flowrensic.v1.ListFindingsRequest\x1a#.flowrensic.v1.ListFindingsResponse\"\x00\x12k\n" +
 	"\x12CountFindingGroups\x12(.flowrensic.v1.CountFindingGroupsRequest\x1a).flowrensic.v1.CountFindingGroupsResponse\"\x00\x12S\n" +
 	"\n" +
 	"ListAlerts\x12 .flowrensic.v1.ListAlertsRequest\x1a!.flowrensic.v1.ListAlertsResponse\"\x00\x12\\\n" +
@@ -113,103 +114,105 @@ var file_flowrensic_v1_services_proto_goTypes = []any{
 	(*IngestDeployStageRequest)(nil),          // 14: flowrensic.v1.IngestDeployStageRequest
 	(*IngestClientCallsRequest)(nil),          // 15: flowrensic.v1.IngestClientCallsRequest
 	(*IngestQueryCountsRequest)(nil),          // 16: flowrensic.v1.IngestQueryCountsRequest
-	(*ActivityStatsRequest)(nil),              // 17: flowrensic.v1.ActivityStatsRequest
-	(*ListRunsRequest)(nil),                   // 18: flowrensic.v1.ListRunsRequest
-	(*ListFindingsRequest)(nil),               // 19: flowrensic.v1.ListFindingsRequest
-	(*ExportFindingsRequest)(nil),             // 20: flowrensic.v1.ExportFindingsRequest
-	(*CountFindingGroupsRequest)(nil),         // 21: flowrensic.v1.CountFindingGroupsRequest
-	(*ListAlertsRequest)(nil),                 // 22: flowrensic.v1.ListAlertsRequest
-	(*EngineMetricsRequest)(nil),              // 23: flowrensic.v1.EngineMetricsRequest
-	(*UpdateRejectionsRequest)(nil),           // 24: flowrensic.v1.UpdateRejectionsRequest
-	(*ListReplayHistoriesRequest)(nil),        // 25: flowrensic.v1.ListReplayHistoriesRequest
-	(*ListReplayResultsRequest)(nil),          // 26: flowrensic.v1.ListReplayResultsRequest
-	(*ListReplayRequestsRequest)(nil),         // 27: flowrensic.v1.ListReplayRequestsRequest
-	(*ListReplaySetsRequest)(nil),             // 28: flowrensic.v1.ListReplaySetsRequest
-	(*GetReplaySetRequest)(nil),               // 29: flowrensic.v1.GetReplaySetRequest
-	(*QuarantineHistoryRequest)(nil),          // 30: flowrensic.v1.QuarantineHistoryRequest
-	(*ReleaseHistoryRequest)(nil),             // 31: flowrensic.v1.ReleaseHistoryRequest
-	(*ListWorkflowTypesRequest)(nil),          // 32: flowrensic.v1.ListWorkflowTypesRequest
-	(*GetWorkflowTypeRequest)(nil),            // 33: flowrensic.v1.GetWorkflowTypeRequest
-	(*ListEphemeralRunsRequest)(nil),          // 34: flowrensic.v1.ListEphemeralRunsRequest
-	(*ListEphemeralRunSummariesRequest)(nil),  // 35: flowrensic.v1.ListEphemeralRunSummariesRequest
-	(*DeleteEphemeralRunRequest)(nil),         // 36: flowrensic.v1.DeleteEphemeralRunRequest
-	(*GetEphemeralRunSummaryRequest)(nil),     // 37: flowrensic.v1.GetEphemeralRunSummaryRequest
-	(*EphemeralRunMetricsRequest)(nil),        // 38: flowrensic.v1.EphemeralRunMetricsRequest
-	(*WorkerMetricsRequest)(nil),              // 39: flowrensic.v1.WorkerMetricsRequest
-	(*CostBreakdownRequest)(nil),              // 40: flowrensic.v1.CostBreakdownRequest
-	(*GetDeploymentRequest)(nil),              // 41: flowrensic.v1.GetDeploymentRequest
-	(*DeployAttemptCountsRequest)(nil),        // 42: flowrensic.v1.DeployAttemptCountsRequest
-	(*ListThresholdsRequest)(nil),             // 43: flowrensic.v1.ListThresholdsRequest
-	(*GetFindingRequest)(nil),                 // 44: flowrensic.v1.GetFindingRequest
-	(*SilenceFindingRequest)(nil),             // 45: flowrensic.v1.SilenceFindingRequest
-	(*UnsilenceFindingRequest)(nil),           // 46: flowrensic.v1.UnsilenceFindingRequest
-	(*ListFindingEpisodesRequest)(nil),        // 47: flowrensic.v1.ListFindingEpisodesRequest
-	(*ListFindingObservationsRequest)(nil),    // 48: flowrensic.v1.ListFindingObservationsRequest
-	(*GetServerConfigRequest)(nil),            // 49: flowrensic.v1.GetServerConfigRequest
-	(*GetStoredDataRequest)(nil),              // 50: flowrensic.v1.GetStoredDataRequest
-	(*GetCatchUpRequest)(nil),                 // 51: flowrensic.v1.GetCatchUpRequest
-	(*GetLoadRequest)(nil),                    // 52: flowrensic.v1.GetLoadRequest
-	(*RemediationPlanRequest)(nil),            // 53: flowrensic.v1.RemediationPlanRequest
-	(*RemediateRequest)(nil),                  // 54: flowrensic.v1.RemediateRequest
-	(*ListRemediationsRequest)(nil),           // 55: flowrensic.v1.ListRemediationsRequest
-	(*RunJobRequest)(nil),                     // 56: flowrensic.v1.RunJobRequest
-	(*RegisterNamespaceResponse)(nil),         // 57: flowrensic.v1.RegisterNamespaceResponse
-	(*ListEnvsResponse)(nil),                  // 58: flowrensic.v1.ListEnvsResponse
-	(*ListServersResponse)(nil),               // 59: flowrensic.v1.ListServersResponse
-	(*ListNamespacesResponse)(nil),            // 60: flowrensic.v1.ListNamespacesResponse
-	(*IngestActivityEventsResponse)(nil),      // 61: flowrensic.v1.IngestActivityEventsResponse
-	(*IngestHistoryResponse)(nil),             // 62: flowrensic.v1.IngestHistoryResponse
-	(*IngestReplayResultsResponse)(nil),       // 63: flowrensic.v1.IngestReplayResultsResponse
-	(*EphemeralRunHandshakeResponse)(nil),     // 64: flowrensic.v1.EphemeralRunHandshakeResponse
-	(*IngestEphemeralRunMetricsResponse)(nil), // 65: flowrensic.v1.IngestEphemeralRunMetricsResponse
-	(*IngestWorkerMetricsResponse)(nil),       // 66: flowrensic.v1.IngestWorkerMetricsResponse
-	(*IngestEngineHistoryResponse)(nil),       // 67: flowrensic.v1.IngestEngineHistoryResponse
-	(*EphemeralRunHandoverResponse)(nil),      // 68: flowrensic.v1.EphemeralRunHandoverResponse
-	(*WorkerBeatResponse)(nil),                // 69: flowrensic.v1.WorkerBeatResponse
-	(*OldWorkersResponse)(nil),                // 70: flowrensic.v1.OldWorkersResponse
-	(*IngestDeployStageResponse)(nil),         // 71: flowrensic.v1.IngestDeployStageResponse
-	(*IngestClientCallsResponse)(nil),         // 72: flowrensic.v1.IngestClientCallsResponse
-	(*IngestQueryCountsResponse)(nil),         // 73: flowrensic.v1.IngestQueryCountsResponse
-	(*ActivityStatsResponse)(nil),             // 74: flowrensic.v1.ActivityStatsResponse
-	(*ListRunsResponse)(nil),                  // 75: flowrensic.v1.ListRunsResponse
-	(*ListFindingsResponse)(nil),              // 76: flowrensic.v1.ListFindingsResponse
-	(*ExportFindingsResponse)(nil),            // 77: flowrensic.v1.ExportFindingsResponse
-	(*CountFindingGroupsResponse)(nil),        // 78: flowrensic.v1.CountFindingGroupsResponse
-	(*ListAlertsResponse)(nil),                // 79: flowrensic.v1.ListAlertsResponse
-	(*EngineMetricsResponse)(nil),             // 80: flowrensic.v1.EngineMetricsResponse
-	(*UpdateRejectionsResponse)(nil),          // 81: flowrensic.v1.UpdateRejectionsResponse
-	(*ListReplayHistoriesResponse)(nil),       // 82: flowrensic.v1.ListReplayHistoriesResponse
-	(*ListReplayResultsResponse)(nil),         // 83: flowrensic.v1.ListReplayResultsResponse
-	(*ListReplayRequestsResponse)(nil),        // 84: flowrensic.v1.ListReplayRequestsResponse
-	(*ListReplaySetsResponse)(nil),            // 85: flowrensic.v1.ListReplaySetsResponse
-	(*GetReplaySetResponse)(nil),              // 86: flowrensic.v1.GetReplaySetResponse
-	(*QuarantineHistoryResponse)(nil),         // 87: flowrensic.v1.QuarantineHistoryResponse
-	(*ReleaseHistoryResponse)(nil),            // 88: flowrensic.v1.ReleaseHistoryResponse
-	(*ListWorkflowTypesResponse)(nil),         // 89: flowrensic.v1.ListWorkflowTypesResponse
-	(*GetWorkflowTypeResponse)(nil),           // 90: flowrensic.v1.GetWorkflowTypeResponse
-	(*ListEphemeralRunsResponse)(nil),         // 91: flowrensic.v1.ListEphemeralRunsResponse
-	(*ListEphemeralRunSummariesResponse)(nil), // 92: flowrensic.v1.ListEphemeralRunSummariesResponse
-	(*DeleteEphemeralRunResponse)(nil),        // 93: flowrensic.v1.DeleteEphemeralRunResponse
-	(*GetEphemeralRunSummaryResponse)(nil),    // 94: flowrensic.v1.GetEphemeralRunSummaryResponse
-	(*EphemeralRunMetricsResponse)(nil),       // 95: flowrensic.v1.EphemeralRunMetricsResponse
-	(*WorkerMetricsResponse)(nil),             // 96: flowrensic.v1.WorkerMetricsResponse
-	(*CostBreakdownResponse)(nil),             // 97: flowrensic.v1.CostBreakdownResponse
-	(*GetDeploymentResponse)(nil),             // 98: flowrensic.v1.GetDeploymentResponse
-	(*DeployAttemptCountsResponse)(nil),       // 99: flowrensic.v1.DeployAttemptCountsResponse
-	(*ListThresholdsResponse)(nil),            // 100: flowrensic.v1.ListThresholdsResponse
-	(*GetFindingResponse)(nil),                // 101: flowrensic.v1.GetFindingResponse
-	(*SilenceFindingResponse)(nil),            // 102: flowrensic.v1.SilenceFindingResponse
-	(*UnsilenceFindingResponse)(nil),          // 103: flowrensic.v1.UnsilenceFindingResponse
-	(*ListFindingEpisodesResponse)(nil),       // 104: flowrensic.v1.ListFindingEpisodesResponse
-	(*ListFindingObservationsResponse)(nil),   // 105: flowrensic.v1.ListFindingObservationsResponse
-	(*GetServerConfigResponse)(nil),           // 106: flowrensic.v1.GetServerConfigResponse
-	(*GetStoredDataResponse)(nil),             // 107: flowrensic.v1.GetStoredDataResponse
-	(*GetCatchUpResponse)(nil),                // 108: flowrensic.v1.GetCatchUpResponse
-	(*GetLoadResponse)(nil),                   // 109: flowrensic.v1.GetLoadResponse
-	(*RemediationPlanResponse)(nil),           // 110: flowrensic.v1.RemediationPlanResponse
-	(*RemediateResponse)(nil),                 // 111: flowrensic.v1.RemediateResponse
-	(*ListRemediationsResponse)(nil),          // 112: flowrensic.v1.ListRemediationsResponse
-	(*RunJobResponse)(nil),                    // 113: flowrensic.v1.RunJobResponse
+	(*IngestWorkflowReportsRequest)(nil),      // 17: flowrensic.v1.IngestWorkflowReportsRequest
+	(*IngestStoreChecksRequest)(nil),          // 18: flowrensic.v1.IngestStoreChecksRequest
+	(*ActivityStatsRequest)(nil),              // 19: flowrensic.v1.ActivityStatsRequest
+	(*ListRunsRequest)(nil),                   // 20: flowrensic.v1.ListRunsRequest
+	(*ListFindingsRequest)(nil),               // 21: flowrensic.v1.ListFindingsRequest
+	(*CountFindingGroupsRequest)(nil),         // 22: flowrensic.v1.CountFindingGroupsRequest
+	(*ListAlertsRequest)(nil),                 // 23: flowrensic.v1.ListAlertsRequest
+	(*EngineMetricsRequest)(nil),              // 24: flowrensic.v1.EngineMetricsRequest
+	(*UpdateRejectionsRequest)(nil),           // 25: flowrensic.v1.UpdateRejectionsRequest
+	(*ListReplayHistoriesRequest)(nil),        // 26: flowrensic.v1.ListReplayHistoriesRequest
+	(*ListReplayResultsRequest)(nil),          // 27: flowrensic.v1.ListReplayResultsRequest
+	(*ListReplayRequestsRequest)(nil),         // 28: flowrensic.v1.ListReplayRequestsRequest
+	(*ListReplaySetsRequest)(nil),             // 29: flowrensic.v1.ListReplaySetsRequest
+	(*GetReplaySetRequest)(nil),               // 30: flowrensic.v1.GetReplaySetRequest
+	(*QuarantineHistoryRequest)(nil),          // 31: flowrensic.v1.QuarantineHistoryRequest
+	(*ReleaseHistoryRequest)(nil),             // 32: flowrensic.v1.ReleaseHistoryRequest
+	(*ListWorkflowTypesRequest)(nil),          // 33: flowrensic.v1.ListWorkflowTypesRequest
+	(*GetWorkflowTypeRequest)(nil),            // 34: flowrensic.v1.GetWorkflowTypeRequest
+	(*ListEphemeralRunsRequest)(nil),          // 35: flowrensic.v1.ListEphemeralRunsRequest
+	(*ListEphemeralRunSummariesRequest)(nil),  // 36: flowrensic.v1.ListEphemeralRunSummariesRequest
+	(*DeleteEphemeralRunRequest)(nil),         // 37: flowrensic.v1.DeleteEphemeralRunRequest
+	(*GetEphemeralRunSummaryRequest)(nil),     // 38: flowrensic.v1.GetEphemeralRunSummaryRequest
+	(*EphemeralRunMetricsRequest)(nil),        // 39: flowrensic.v1.EphemeralRunMetricsRequest
+	(*WorkerMetricsRequest)(nil),              // 40: flowrensic.v1.WorkerMetricsRequest
+	(*CostBreakdownRequest)(nil),              // 41: flowrensic.v1.CostBreakdownRequest
+	(*GetDeploymentRequest)(nil),              // 42: flowrensic.v1.GetDeploymentRequest
+	(*DeployAttemptCountsRequest)(nil),        // 43: flowrensic.v1.DeployAttemptCountsRequest
+	(*ListThresholdsRequest)(nil),             // 44: flowrensic.v1.ListThresholdsRequest
+	(*GetFindingRequest)(nil),                 // 45: flowrensic.v1.GetFindingRequest
+	(*SilenceFindingRequest)(nil),             // 46: flowrensic.v1.SilenceFindingRequest
+	(*UnsilenceFindingRequest)(nil),           // 47: flowrensic.v1.UnsilenceFindingRequest
+	(*ListFindingEpisodesRequest)(nil),        // 48: flowrensic.v1.ListFindingEpisodesRequest
+	(*ListFindingObservationsRequest)(nil),    // 49: flowrensic.v1.ListFindingObservationsRequest
+	(*GetServerConfigRequest)(nil),            // 50: flowrensic.v1.GetServerConfigRequest
+	(*GetStoredDataRequest)(nil),              // 51: flowrensic.v1.GetStoredDataRequest
+	(*GetCatchUpRequest)(nil),                 // 52: flowrensic.v1.GetCatchUpRequest
+	(*GetLoadRequest)(nil),                    // 53: flowrensic.v1.GetLoadRequest
+	(*RemediationPlanRequest)(nil),            // 54: flowrensic.v1.RemediationPlanRequest
+	(*RemediateRequest)(nil),                  // 55: flowrensic.v1.RemediateRequest
+	(*ListRemediationsRequest)(nil),           // 56: flowrensic.v1.ListRemediationsRequest
+	(*RunJobRequest)(nil),                     // 57: flowrensic.v1.RunJobRequest
+	(*RegisterNamespaceResponse)(nil),         // 58: flowrensic.v1.RegisterNamespaceResponse
+	(*ListEnvsResponse)(nil),                  // 59: flowrensic.v1.ListEnvsResponse
+	(*ListServersResponse)(nil),               // 60: flowrensic.v1.ListServersResponse
+	(*ListNamespacesResponse)(nil),            // 61: flowrensic.v1.ListNamespacesResponse
+	(*IngestActivityEventsResponse)(nil),      // 62: flowrensic.v1.IngestActivityEventsResponse
+	(*IngestHistoryResponse)(nil),             // 63: flowrensic.v1.IngestHistoryResponse
+	(*IngestReplayResultsResponse)(nil),       // 64: flowrensic.v1.IngestReplayResultsResponse
+	(*EphemeralRunHandshakeResponse)(nil),     // 65: flowrensic.v1.EphemeralRunHandshakeResponse
+	(*IngestEphemeralRunMetricsResponse)(nil), // 66: flowrensic.v1.IngestEphemeralRunMetricsResponse
+	(*IngestWorkerMetricsResponse)(nil),       // 67: flowrensic.v1.IngestWorkerMetricsResponse
+	(*IngestEngineHistoryResponse)(nil),       // 68: flowrensic.v1.IngestEngineHistoryResponse
+	(*EphemeralRunHandoverResponse)(nil),      // 69: flowrensic.v1.EphemeralRunHandoverResponse
+	(*WorkerBeatResponse)(nil),                // 70: flowrensic.v1.WorkerBeatResponse
+	(*OldWorkersResponse)(nil),                // 71: flowrensic.v1.OldWorkersResponse
+	(*IngestDeployStageResponse)(nil),         // 72: flowrensic.v1.IngestDeployStageResponse
+	(*IngestClientCallsResponse)(nil),         // 73: flowrensic.v1.IngestClientCallsResponse
+	(*IngestQueryCountsResponse)(nil),         // 74: flowrensic.v1.IngestQueryCountsResponse
+	(*IngestWorkflowReportsResponse)(nil),     // 75: flowrensic.v1.IngestWorkflowReportsResponse
+	(*IngestStoreChecksResponse)(nil),         // 76: flowrensic.v1.IngestStoreChecksResponse
+	(*ActivityStatsResponse)(nil),             // 77: flowrensic.v1.ActivityStatsResponse
+	(*ListRunsResponse)(nil),                  // 78: flowrensic.v1.ListRunsResponse
+	(*ListFindingsResponse)(nil),              // 79: flowrensic.v1.ListFindingsResponse
+	(*CountFindingGroupsResponse)(nil),        // 80: flowrensic.v1.CountFindingGroupsResponse
+	(*ListAlertsResponse)(nil),                // 81: flowrensic.v1.ListAlertsResponse
+	(*EngineMetricsResponse)(nil),             // 82: flowrensic.v1.EngineMetricsResponse
+	(*UpdateRejectionsResponse)(nil),          // 83: flowrensic.v1.UpdateRejectionsResponse
+	(*ListReplayHistoriesResponse)(nil),       // 84: flowrensic.v1.ListReplayHistoriesResponse
+	(*ListReplayResultsResponse)(nil),         // 85: flowrensic.v1.ListReplayResultsResponse
+	(*ListReplayRequestsResponse)(nil),        // 86: flowrensic.v1.ListReplayRequestsResponse
+	(*ListReplaySetsResponse)(nil),            // 87: flowrensic.v1.ListReplaySetsResponse
+	(*GetReplaySetResponse)(nil),              // 88: flowrensic.v1.GetReplaySetResponse
+	(*QuarantineHistoryResponse)(nil),         // 89: flowrensic.v1.QuarantineHistoryResponse
+	(*ReleaseHistoryResponse)(nil),            // 90: flowrensic.v1.ReleaseHistoryResponse
+	(*ListWorkflowTypesResponse)(nil),         // 91: flowrensic.v1.ListWorkflowTypesResponse
+	(*GetWorkflowTypeResponse)(nil),           // 92: flowrensic.v1.GetWorkflowTypeResponse
+	(*ListEphemeralRunsResponse)(nil),         // 93: flowrensic.v1.ListEphemeralRunsResponse
+	(*ListEphemeralRunSummariesResponse)(nil), // 94: flowrensic.v1.ListEphemeralRunSummariesResponse
+	(*DeleteEphemeralRunResponse)(nil),        // 95: flowrensic.v1.DeleteEphemeralRunResponse
+	(*GetEphemeralRunSummaryResponse)(nil),    // 96: flowrensic.v1.GetEphemeralRunSummaryResponse
+	(*EphemeralRunMetricsResponse)(nil),       // 97: flowrensic.v1.EphemeralRunMetricsResponse
+	(*WorkerMetricsResponse)(nil),             // 98: flowrensic.v1.WorkerMetricsResponse
+	(*CostBreakdownResponse)(nil),             // 99: flowrensic.v1.CostBreakdownResponse
+	(*GetDeploymentResponse)(nil),             // 100: flowrensic.v1.GetDeploymentResponse
+	(*DeployAttemptCountsResponse)(nil),       // 101: flowrensic.v1.DeployAttemptCountsResponse
+	(*ListThresholdsResponse)(nil),            // 102: flowrensic.v1.ListThresholdsResponse
+	(*GetFindingResponse)(nil),                // 103: flowrensic.v1.GetFindingResponse
+	(*SilenceFindingResponse)(nil),            // 104: flowrensic.v1.SilenceFindingResponse
+	(*UnsilenceFindingResponse)(nil),          // 105: flowrensic.v1.UnsilenceFindingResponse
+	(*ListFindingEpisodesResponse)(nil),       // 106: flowrensic.v1.ListFindingEpisodesResponse
+	(*ListFindingObservationsResponse)(nil),   // 107: flowrensic.v1.ListFindingObservationsResponse
+	(*GetServerConfigResponse)(nil),           // 108: flowrensic.v1.GetServerConfigResponse
+	(*GetStoredDataResponse)(nil),             // 109: flowrensic.v1.GetStoredDataResponse
+	(*GetCatchUpResponse)(nil),                // 110: flowrensic.v1.GetCatchUpResponse
+	(*GetLoadResponse)(nil),                   // 111: flowrensic.v1.GetLoadResponse
+	(*RemediationPlanResponse)(nil),           // 112: flowrensic.v1.RemediationPlanResponse
+	(*RemediateResponse)(nil),                 // 113: flowrensic.v1.RemediateResponse
+	(*ListRemediationsResponse)(nil),          // 114: flowrensic.v1.ListRemediationsResponse
+	(*RunJobResponse)(nil),                    // 115: flowrensic.v1.RunJobResponse
 }
 var file_flowrensic_v1_services_proto_depIdxs = []int32{
 	0,   // 0: flowrensic.v1.CatalogService.RegisterNamespace:input_type -> flowrensic.v1.RegisterNamespaceRequest
@@ -229,105 +232,107 @@ var file_flowrensic_v1_services_proto_depIdxs = []int32{
 	14,  // 14: flowrensic.v1.IngestService.IngestDeployStage:input_type -> flowrensic.v1.IngestDeployStageRequest
 	15,  // 15: flowrensic.v1.IngestService.IngestClientCalls:input_type -> flowrensic.v1.IngestClientCallsRequest
 	16,  // 16: flowrensic.v1.IngestService.IngestQueryCounts:input_type -> flowrensic.v1.IngestQueryCountsRequest
-	17,  // 17: flowrensic.v1.QueryService.ActivityStats:input_type -> flowrensic.v1.ActivityStatsRequest
-	18,  // 18: flowrensic.v1.QueryService.ListRuns:input_type -> flowrensic.v1.ListRunsRequest
-	19,  // 19: flowrensic.v1.QueryService.ListFindings:input_type -> flowrensic.v1.ListFindingsRequest
-	20,  // 20: flowrensic.v1.QueryService.ExportFindings:input_type -> flowrensic.v1.ExportFindingsRequest
-	21,  // 21: flowrensic.v1.QueryService.CountFindingGroups:input_type -> flowrensic.v1.CountFindingGroupsRequest
-	22,  // 22: flowrensic.v1.QueryService.ListAlerts:input_type -> flowrensic.v1.ListAlertsRequest
-	23,  // 23: flowrensic.v1.QueryService.EngineMetrics:input_type -> flowrensic.v1.EngineMetricsRequest
-	24,  // 24: flowrensic.v1.QueryService.UpdateRejections:input_type -> flowrensic.v1.UpdateRejectionsRequest
-	25,  // 25: flowrensic.v1.QueryService.ListReplayHistories:input_type -> flowrensic.v1.ListReplayHistoriesRequest
-	26,  // 26: flowrensic.v1.QueryService.ListReplayResults:input_type -> flowrensic.v1.ListReplayResultsRequest
-	27,  // 27: flowrensic.v1.QueryService.ListReplayRequests:input_type -> flowrensic.v1.ListReplayRequestsRequest
-	28,  // 28: flowrensic.v1.QueryService.ListReplaySets:input_type -> flowrensic.v1.ListReplaySetsRequest
-	29,  // 29: flowrensic.v1.QueryService.GetReplaySet:input_type -> flowrensic.v1.GetReplaySetRequest
-	30,  // 30: flowrensic.v1.QueryService.QuarantineHistory:input_type -> flowrensic.v1.QuarantineHistoryRequest
-	31,  // 31: flowrensic.v1.QueryService.ReleaseHistory:input_type -> flowrensic.v1.ReleaseHistoryRequest
-	32,  // 32: flowrensic.v1.QueryService.ListWorkflowTypes:input_type -> flowrensic.v1.ListWorkflowTypesRequest
-	33,  // 33: flowrensic.v1.QueryService.GetWorkflowType:input_type -> flowrensic.v1.GetWorkflowTypeRequest
-	34,  // 34: flowrensic.v1.QueryService.ListEphemeralRuns:input_type -> flowrensic.v1.ListEphemeralRunsRequest
-	35,  // 35: flowrensic.v1.QueryService.ListEphemeralRunSummaries:input_type -> flowrensic.v1.ListEphemeralRunSummariesRequest
-	36,  // 36: flowrensic.v1.QueryService.DeleteEphemeralRun:input_type -> flowrensic.v1.DeleteEphemeralRunRequest
-	37,  // 37: flowrensic.v1.QueryService.GetEphemeralRunSummary:input_type -> flowrensic.v1.GetEphemeralRunSummaryRequest
-	38,  // 38: flowrensic.v1.QueryService.EphemeralRunMetrics:input_type -> flowrensic.v1.EphemeralRunMetricsRequest
-	39,  // 39: flowrensic.v1.QueryService.WorkerMetrics:input_type -> flowrensic.v1.WorkerMetricsRequest
-	40,  // 40: flowrensic.v1.QueryService.CostBreakdown:input_type -> flowrensic.v1.CostBreakdownRequest
-	41,  // 41: flowrensic.v1.QueryService.GetDeployment:input_type -> flowrensic.v1.GetDeploymentRequest
-	42,  // 42: flowrensic.v1.QueryService.DeployAttemptCounts:input_type -> flowrensic.v1.DeployAttemptCountsRequest
-	43,  // 43: flowrensic.v1.QueryService.ListThresholds:input_type -> flowrensic.v1.ListThresholdsRequest
-	44,  // 44: flowrensic.v1.QueryService.GetFinding:input_type -> flowrensic.v1.GetFindingRequest
-	45,  // 45: flowrensic.v1.QueryService.SilenceFinding:input_type -> flowrensic.v1.SilenceFindingRequest
-	46,  // 46: flowrensic.v1.QueryService.UnsilenceFinding:input_type -> flowrensic.v1.UnsilenceFindingRequest
-	47,  // 47: flowrensic.v1.QueryService.ListFindingEpisodes:input_type -> flowrensic.v1.ListFindingEpisodesRequest
-	48,  // 48: flowrensic.v1.QueryService.ListFindingObservations:input_type -> flowrensic.v1.ListFindingObservationsRequest
-	49,  // 49: flowrensic.v1.QueryService.GetServerConfig:input_type -> flowrensic.v1.GetServerConfigRequest
-	50,  // 50: flowrensic.v1.QueryService.GetStoredData:input_type -> flowrensic.v1.GetStoredDataRequest
-	51,  // 51: flowrensic.v1.QueryService.GetCatchUp:input_type -> flowrensic.v1.GetCatchUpRequest
-	52,  // 52: flowrensic.v1.QueryService.GetLoad:input_type -> flowrensic.v1.GetLoadRequest
-	53,  // 53: flowrensic.v1.RemediationService.RemediationPlan:input_type -> flowrensic.v1.RemediationPlanRequest
-	54,  // 54: flowrensic.v1.RemediationService.Remediate:input_type -> flowrensic.v1.RemediateRequest
-	55,  // 55: flowrensic.v1.RemediationService.ListRemediations:input_type -> flowrensic.v1.ListRemediationsRequest
-	56,  // 56: flowrensic.v1.JobService.RunJob:input_type -> flowrensic.v1.RunJobRequest
-	57,  // 57: flowrensic.v1.CatalogService.RegisterNamespace:output_type -> flowrensic.v1.RegisterNamespaceResponse
-	58,  // 58: flowrensic.v1.CatalogService.ListEnvs:output_type -> flowrensic.v1.ListEnvsResponse
-	59,  // 59: flowrensic.v1.CatalogService.ListServers:output_type -> flowrensic.v1.ListServersResponse
-	60,  // 60: flowrensic.v1.CatalogService.ListNamespaces:output_type -> flowrensic.v1.ListNamespacesResponse
-	61,  // 61: flowrensic.v1.IngestService.IngestActivityEvents:output_type -> flowrensic.v1.IngestActivityEventsResponse
-	62,  // 62: flowrensic.v1.IngestService.IngestHistory:output_type -> flowrensic.v1.IngestHistoryResponse
-	63,  // 63: flowrensic.v1.IngestService.IngestReplayResults:output_type -> flowrensic.v1.IngestReplayResultsResponse
-	64,  // 64: flowrensic.v1.IngestService.EphemeralRunHandshake:output_type -> flowrensic.v1.EphemeralRunHandshakeResponse
-	65,  // 65: flowrensic.v1.IngestService.IngestEphemeralRunMetrics:output_type -> flowrensic.v1.IngestEphemeralRunMetricsResponse
-	66,  // 66: flowrensic.v1.IngestService.IngestWorkerMetrics:output_type -> flowrensic.v1.IngestWorkerMetricsResponse
-	67,  // 67: flowrensic.v1.IngestService.IngestEngineHistory:output_type -> flowrensic.v1.IngestEngineHistoryResponse
-	68,  // 68: flowrensic.v1.IngestService.EphemeralRunHandover:output_type -> flowrensic.v1.EphemeralRunHandoverResponse
-	69,  // 69: flowrensic.v1.IngestService.WorkerBeat:output_type -> flowrensic.v1.WorkerBeatResponse
-	70,  // 70: flowrensic.v1.IngestService.OldWorkers:output_type -> flowrensic.v1.OldWorkersResponse
-	71,  // 71: flowrensic.v1.IngestService.IngestDeployStage:output_type -> flowrensic.v1.IngestDeployStageResponse
-	72,  // 72: flowrensic.v1.IngestService.IngestClientCalls:output_type -> flowrensic.v1.IngestClientCallsResponse
-	73,  // 73: flowrensic.v1.IngestService.IngestQueryCounts:output_type -> flowrensic.v1.IngestQueryCountsResponse
-	74,  // 74: flowrensic.v1.QueryService.ActivityStats:output_type -> flowrensic.v1.ActivityStatsResponse
-	75,  // 75: flowrensic.v1.QueryService.ListRuns:output_type -> flowrensic.v1.ListRunsResponse
-	76,  // 76: flowrensic.v1.QueryService.ListFindings:output_type -> flowrensic.v1.ListFindingsResponse
-	77,  // 77: flowrensic.v1.QueryService.ExportFindings:output_type -> flowrensic.v1.ExportFindingsResponse
-	78,  // 78: flowrensic.v1.QueryService.CountFindingGroups:output_type -> flowrensic.v1.CountFindingGroupsResponse
-	79,  // 79: flowrensic.v1.QueryService.ListAlerts:output_type -> flowrensic.v1.ListAlertsResponse
-	80,  // 80: flowrensic.v1.QueryService.EngineMetrics:output_type -> flowrensic.v1.EngineMetricsResponse
-	81,  // 81: flowrensic.v1.QueryService.UpdateRejections:output_type -> flowrensic.v1.UpdateRejectionsResponse
-	82,  // 82: flowrensic.v1.QueryService.ListReplayHistories:output_type -> flowrensic.v1.ListReplayHistoriesResponse
-	83,  // 83: flowrensic.v1.QueryService.ListReplayResults:output_type -> flowrensic.v1.ListReplayResultsResponse
-	84,  // 84: flowrensic.v1.QueryService.ListReplayRequests:output_type -> flowrensic.v1.ListReplayRequestsResponse
-	85,  // 85: flowrensic.v1.QueryService.ListReplaySets:output_type -> flowrensic.v1.ListReplaySetsResponse
-	86,  // 86: flowrensic.v1.QueryService.GetReplaySet:output_type -> flowrensic.v1.GetReplaySetResponse
-	87,  // 87: flowrensic.v1.QueryService.QuarantineHistory:output_type -> flowrensic.v1.QuarantineHistoryResponse
-	88,  // 88: flowrensic.v1.QueryService.ReleaseHistory:output_type -> flowrensic.v1.ReleaseHistoryResponse
-	89,  // 89: flowrensic.v1.QueryService.ListWorkflowTypes:output_type -> flowrensic.v1.ListWorkflowTypesResponse
-	90,  // 90: flowrensic.v1.QueryService.GetWorkflowType:output_type -> flowrensic.v1.GetWorkflowTypeResponse
-	91,  // 91: flowrensic.v1.QueryService.ListEphemeralRuns:output_type -> flowrensic.v1.ListEphemeralRunsResponse
-	92,  // 92: flowrensic.v1.QueryService.ListEphemeralRunSummaries:output_type -> flowrensic.v1.ListEphemeralRunSummariesResponse
-	93,  // 93: flowrensic.v1.QueryService.DeleteEphemeralRun:output_type -> flowrensic.v1.DeleteEphemeralRunResponse
-	94,  // 94: flowrensic.v1.QueryService.GetEphemeralRunSummary:output_type -> flowrensic.v1.GetEphemeralRunSummaryResponse
-	95,  // 95: flowrensic.v1.QueryService.EphemeralRunMetrics:output_type -> flowrensic.v1.EphemeralRunMetricsResponse
-	96,  // 96: flowrensic.v1.QueryService.WorkerMetrics:output_type -> flowrensic.v1.WorkerMetricsResponse
-	97,  // 97: flowrensic.v1.QueryService.CostBreakdown:output_type -> flowrensic.v1.CostBreakdownResponse
-	98,  // 98: flowrensic.v1.QueryService.GetDeployment:output_type -> flowrensic.v1.GetDeploymentResponse
-	99,  // 99: flowrensic.v1.QueryService.DeployAttemptCounts:output_type -> flowrensic.v1.DeployAttemptCountsResponse
-	100, // 100: flowrensic.v1.QueryService.ListThresholds:output_type -> flowrensic.v1.ListThresholdsResponse
-	101, // 101: flowrensic.v1.QueryService.GetFinding:output_type -> flowrensic.v1.GetFindingResponse
-	102, // 102: flowrensic.v1.QueryService.SilenceFinding:output_type -> flowrensic.v1.SilenceFindingResponse
-	103, // 103: flowrensic.v1.QueryService.UnsilenceFinding:output_type -> flowrensic.v1.UnsilenceFindingResponse
-	104, // 104: flowrensic.v1.QueryService.ListFindingEpisodes:output_type -> flowrensic.v1.ListFindingEpisodesResponse
-	105, // 105: flowrensic.v1.QueryService.ListFindingObservations:output_type -> flowrensic.v1.ListFindingObservationsResponse
-	106, // 106: flowrensic.v1.QueryService.GetServerConfig:output_type -> flowrensic.v1.GetServerConfigResponse
-	107, // 107: flowrensic.v1.QueryService.GetStoredData:output_type -> flowrensic.v1.GetStoredDataResponse
-	108, // 108: flowrensic.v1.QueryService.GetCatchUp:output_type -> flowrensic.v1.GetCatchUpResponse
-	109, // 109: flowrensic.v1.QueryService.GetLoad:output_type -> flowrensic.v1.GetLoadResponse
-	110, // 110: flowrensic.v1.RemediationService.RemediationPlan:output_type -> flowrensic.v1.RemediationPlanResponse
-	111, // 111: flowrensic.v1.RemediationService.Remediate:output_type -> flowrensic.v1.RemediateResponse
-	112, // 112: flowrensic.v1.RemediationService.ListRemediations:output_type -> flowrensic.v1.ListRemediationsResponse
-	113, // 113: flowrensic.v1.JobService.RunJob:output_type -> flowrensic.v1.RunJobResponse
-	57,  // [57:114] is the sub-list for method output_type
-	0,   // [0:57] is the sub-list for method input_type
+	17,  // 17: flowrensic.v1.IngestService.IngestWorkflowReports:input_type -> flowrensic.v1.IngestWorkflowReportsRequest
+	18,  // 18: flowrensic.v1.IngestService.IngestStoreChecks:input_type -> flowrensic.v1.IngestStoreChecksRequest
+	19,  // 19: flowrensic.v1.QueryService.ActivityStats:input_type -> flowrensic.v1.ActivityStatsRequest
+	20,  // 20: flowrensic.v1.QueryService.ListRuns:input_type -> flowrensic.v1.ListRunsRequest
+	21,  // 21: flowrensic.v1.QueryService.ListFindings:input_type -> flowrensic.v1.ListFindingsRequest
+	22,  // 22: flowrensic.v1.QueryService.CountFindingGroups:input_type -> flowrensic.v1.CountFindingGroupsRequest
+	23,  // 23: flowrensic.v1.QueryService.ListAlerts:input_type -> flowrensic.v1.ListAlertsRequest
+	24,  // 24: flowrensic.v1.QueryService.EngineMetrics:input_type -> flowrensic.v1.EngineMetricsRequest
+	25,  // 25: flowrensic.v1.QueryService.UpdateRejections:input_type -> flowrensic.v1.UpdateRejectionsRequest
+	26,  // 26: flowrensic.v1.QueryService.ListReplayHistories:input_type -> flowrensic.v1.ListReplayHistoriesRequest
+	27,  // 27: flowrensic.v1.QueryService.ListReplayResults:input_type -> flowrensic.v1.ListReplayResultsRequest
+	28,  // 28: flowrensic.v1.QueryService.ListReplayRequests:input_type -> flowrensic.v1.ListReplayRequestsRequest
+	29,  // 29: flowrensic.v1.QueryService.ListReplaySets:input_type -> flowrensic.v1.ListReplaySetsRequest
+	30,  // 30: flowrensic.v1.QueryService.GetReplaySet:input_type -> flowrensic.v1.GetReplaySetRequest
+	31,  // 31: flowrensic.v1.QueryService.QuarantineHistory:input_type -> flowrensic.v1.QuarantineHistoryRequest
+	32,  // 32: flowrensic.v1.QueryService.ReleaseHistory:input_type -> flowrensic.v1.ReleaseHistoryRequest
+	33,  // 33: flowrensic.v1.QueryService.ListWorkflowTypes:input_type -> flowrensic.v1.ListWorkflowTypesRequest
+	34,  // 34: flowrensic.v1.QueryService.GetWorkflowType:input_type -> flowrensic.v1.GetWorkflowTypeRequest
+	35,  // 35: flowrensic.v1.QueryService.ListEphemeralRuns:input_type -> flowrensic.v1.ListEphemeralRunsRequest
+	36,  // 36: flowrensic.v1.QueryService.ListEphemeralRunSummaries:input_type -> flowrensic.v1.ListEphemeralRunSummariesRequest
+	37,  // 37: flowrensic.v1.QueryService.DeleteEphemeralRun:input_type -> flowrensic.v1.DeleteEphemeralRunRequest
+	38,  // 38: flowrensic.v1.QueryService.GetEphemeralRunSummary:input_type -> flowrensic.v1.GetEphemeralRunSummaryRequest
+	39,  // 39: flowrensic.v1.QueryService.EphemeralRunMetrics:input_type -> flowrensic.v1.EphemeralRunMetricsRequest
+	40,  // 40: flowrensic.v1.QueryService.WorkerMetrics:input_type -> flowrensic.v1.WorkerMetricsRequest
+	41,  // 41: flowrensic.v1.QueryService.CostBreakdown:input_type -> flowrensic.v1.CostBreakdownRequest
+	42,  // 42: flowrensic.v1.QueryService.GetDeployment:input_type -> flowrensic.v1.GetDeploymentRequest
+	43,  // 43: flowrensic.v1.QueryService.DeployAttemptCounts:input_type -> flowrensic.v1.DeployAttemptCountsRequest
+	44,  // 44: flowrensic.v1.QueryService.ListThresholds:input_type -> flowrensic.v1.ListThresholdsRequest
+	45,  // 45: flowrensic.v1.QueryService.GetFinding:input_type -> flowrensic.v1.GetFindingRequest
+	46,  // 46: flowrensic.v1.QueryService.SilenceFinding:input_type -> flowrensic.v1.SilenceFindingRequest
+	47,  // 47: flowrensic.v1.QueryService.UnsilenceFinding:input_type -> flowrensic.v1.UnsilenceFindingRequest
+	48,  // 48: flowrensic.v1.QueryService.ListFindingEpisodes:input_type -> flowrensic.v1.ListFindingEpisodesRequest
+	49,  // 49: flowrensic.v1.QueryService.ListFindingObservations:input_type -> flowrensic.v1.ListFindingObservationsRequest
+	50,  // 50: flowrensic.v1.QueryService.GetServerConfig:input_type -> flowrensic.v1.GetServerConfigRequest
+	51,  // 51: flowrensic.v1.QueryService.GetStoredData:input_type -> flowrensic.v1.GetStoredDataRequest
+	52,  // 52: flowrensic.v1.QueryService.GetCatchUp:input_type -> flowrensic.v1.GetCatchUpRequest
+	53,  // 53: flowrensic.v1.QueryService.GetLoad:input_type -> flowrensic.v1.GetLoadRequest
+	54,  // 54: flowrensic.v1.RemediationService.RemediationPlan:input_type -> flowrensic.v1.RemediationPlanRequest
+	55,  // 55: flowrensic.v1.RemediationService.Remediate:input_type -> flowrensic.v1.RemediateRequest
+	56,  // 56: flowrensic.v1.RemediationService.ListRemediations:input_type -> flowrensic.v1.ListRemediationsRequest
+	57,  // 57: flowrensic.v1.JobService.RunJob:input_type -> flowrensic.v1.RunJobRequest
+	58,  // 58: flowrensic.v1.CatalogService.RegisterNamespace:output_type -> flowrensic.v1.RegisterNamespaceResponse
+	59,  // 59: flowrensic.v1.CatalogService.ListEnvs:output_type -> flowrensic.v1.ListEnvsResponse
+	60,  // 60: flowrensic.v1.CatalogService.ListServers:output_type -> flowrensic.v1.ListServersResponse
+	61,  // 61: flowrensic.v1.CatalogService.ListNamespaces:output_type -> flowrensic.v1.ListNamespacesResponse
+	62,  // 62: flowrensic.v1.IngestService.IngestActivityEvents:output_type -> flowrensic.v1.IngestActivityEventsResponse
+	63,  // 63: flowrensic.v1.IngestService.IngestHistory:output_type -> flowrensic.v1.IngestHistoryResponse
+	64,  // 64: flowrensic.v1.IngestService.IngestReplayResults:output_type -> flowrensic.v1.IngestReplayResultsResponse
+	65,  // 65: flowrensic.v1.IngestService.EphemeralRunHandshake:output_type -> flowrensic.v1.EphemeralRunHandshakeResponse
+	66,  // 66: flowrensic.v1.IngestService.IngestEphemeralRunMetrics:output_type -> flowrensic.v1.IngestEphemeralRunMetricsResponse
+	67,  // 67: flowrensic.v1.IngestService.IngestWorkerMetrics:output_type -> flowrensic.v1.IngestWorkerMetricsResponse
+	68,  // 68: flowrensic.v1.IngestService.IngestEngineHistory:output_type -> flowrensic.v1.IngestEngineHistoryResponse
+	69,  // 69: flowrensic.v1.IngestService.EphemeralRunHandover:output_type -> flowrensic.v1.EphemeralRunHandoverResponse
+	70,  // 70: flowrensic.v1.IngestService.WorkerBeat:output_type -> flowrensic.v1.WorkerBeatResponse
+	71,  // 71: flowrensic.v1.IngestService.OldWorkers:output_type -> flowrensic.v1.OldWorkersResponse
+	72,  // 72: flowrensic.v1.IngestService.IngestDeployStage:output_type -> flowrensic.v1.IngestDeployStageResponse
+	73,  // 73: flowrensic.v1.IngestService.IngestClientCalls:output_type -> flowrensic.v1.IngestClientCallsResponse
+	74,  // 74: flowrensic.v1.IngestService.IngestQueryCounts:output_type -> flowrensic.v1.IngestQueryCountsResponse
+	75,  // 75: flowrensic.v1.IngestService.IngestWorkflowReports:output_type -> flowrensic.v1.IngestWorkflowReportsResponse
+	76,  // 76: flowrensic.v1.IngestService.IngestStoreChecks:output_type -> flowrensic.v1.IngestStoreChecksResponse
+	77,  // 77: flowrensic.v1.QueryService.ActivityStats:output_type -> flowrensic.v1.ActivityStatsResponse
+	78,  // 78: flowrensic.v1.QueryService.ListRuns:output_type -> flowrensic.v1.ListRunsResponse
+	79,  // 79: flowrensic.v1.QueryService.ListFindings:output_type -> flowrensic.v1.ListFindingsResponse
+	80,  // 80: flowrensic.v1.QueryService.CountFindingGroups:output_type -> flowrensic.v1.CountFindingGroupsResponse
+	81,  // 81: flowrensic.v1.QueryService.ListAlerts:output_type -> flowrensic.v1.ListAlertsResponse
+	82,  // 82: flowrensic.v1.QueryService.EngineMetrics:output_type -> flowrensic.v1.EngineMetricsResponse
+	83,  // 83: flowrensic.v1.QueryService.UpdateRejections:output_type -> flowrensic.v1.UpdateRejectionsResponse
+	84,  // 84: flowrensic.v1.QueryService.ListReplayHistories:output_type -> flowrensic.v1.ListReplayHistoriesResponse
+	85,  // 85: flowrensic.v1.QueryService.ListReplayResults:output_type -> flowrensic.v1.ListReplayResultsResponse
+	86,  // 86: flowrensic.v1.QueryService.ListReplayRequests:output_type -> flowrensic.v1.ListReplayRequestsResponse
+	87,  // 87: flowrensic.v1.QueryService.ListReplaySets:output_type -> flowrensic.v1.ListReplaySetsResponse
+	88,  // 88: flowrensic.v1.QueryService.GetReplaySet:output_type -> flowrensic.v1.GetReplaySetResponse
+	89,  // 89: flowrensic.v1.QueryService.QuarantineHistory:output_type -> flowrensic.v1.QuarantineHistoryResponse
+	90,  // 90: flowrensic.v1.QueryService.ReleaseHistory:output_type -> flowrensic.v1.ReleaseHistoryResponse
+	91,  // 91: flowrensic.v1.QueryService.ListWorkflowTypes:output_type -> flowrensic.v1.ListWorkflowTypesResponse
+	92,  // 92: flowrensic.v1.QueryService.GetWorkflowType:output_type -> flowrensic.v1.GetWorkflowTypeResponse
+	93,  // 93: flowrensic.v1.QueryService.ListEphemeralRuns:output_type -> flowrensic.v1.ListEphemeralRunsResponse
+	94,  // 94: flowrensic.v1.QueryService.ListEphemeralRunSummaries:output_type -> flowrensic.v1.ListEphemeralRunSummariesResponse
+	95,  // 95: flowrensic.v1.QueryService.DeleteEphemeralRun:output_type -> flowrensic.v1.DeleteEphemeralRunResponse
+	96,  // 96: flowrensic.v1.QueryService.GetEphemeralRunSummary:output_type -> flowrensic.v1.GetEphemeralRunSummaryResponse
+	97,  // 97: flowrensic.v1.QueryService.EphemeralRunMetrics:output_type -> flowrensic.v1.EphemeralRunMetricsResponse
+	98,  // 98: flowrensic.v1.QueryService.WorkerMetrics:output_type -> flowrensic.v1.WorkerMetricsResponse
+	99,  // 99: flowrensic.v1.QueryService.CostBreakdown:output_type -> flowrensic.v1.CostBreakdownResponse
+	100, // 100: flowrensic.v1.QueryService.GetDeployment:output_type -> flowrensic.v1.GetDeploymentResponse
+	101, // 101: flowrensic.v1.QueryService.DeployAttemptCounts:output_type -> flowrensic.v1.DeployAttemptCountsResponse
+	102, // 102: flowrensic.v1.QueryService.ListThresholds:output_type -> flowrensic.v1.ListThresholdsResponse
+	103, // 103: flowrensic.v1.QueryService.GetFinding:output_type -> flowrensic.v1.GetFindingResponse
+	104, // 104: flowrensic.v1.QueryService.SilenceFinding:output_type -> flowrensic.v1.SilenceFindingResponse
+	105, // 105: flowrensic.v1.QueryService.UnsilenceFinding:output_type -> flowrensic.v1.UnsilenceFindingResponse
+	106, // 106: flowrensic.v1.QueryService.ListFindingEpisodes:output_type -> flowrensic.v1.ListFindingEpisodesResponse
+	107, // 107: flowrensic.v1.QueryService.ListFindingObservations:output_type -> flowrensic.v1.ListFindingObservationsResponse
+	108, // 108: flowrensic.v1.QueryService.GetServerConfig:output_type -> flowrensic.v1.GetServerConfigResponse
+	109, // 109: flowrensic.v1.QueryService.GetStoredData:output_type -> flowrensic.v1.GetStoredDataResponse
+	110, // 110: flowrensic.v1.QueryService.GetCatchUp:output_type -> flowrensic.v1.GetCatchUpResponse
+	111, // 111: flowrensic.v1.QueryService.GetLoad:output_type -> flowrensic.v1.GetLoadResponse
+	112, // 112: flowrensic.v1.RemediationService.RemediationPlan:output_type -> flowrensic.v1.RemediationPlanResponse
+	113, // 113: flowrensic.v1.RemediationService.Remediate:output_type -> flowrensic.v1.RemediateResponse
+	114, // 114: flowrensic.v1.RemediationService.ListRemediations:output_type -> flowrensic.v1.ListRemediationsResponse
+	115, // 115: flowrensic.v1.JobService.RunJob:output_type -> flowrensic.v1.RunJobResponse
+	58,  // [58:116] is the sub-list for method output_type
+	0,   // [0:58] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name
@@ -351,8 +356,10 @@ func file_flowrensic_v1_services_proto_init() {
 	file_flowrensic_v1_remediation_proto_init()
 	file_flowrensic_v1_replay_proto_init()
 	file_flowrensic_v1_server_config_proto_init()
+	file_flowrensic_v1_store_checks_proto_init()
 	file_flowrensic_v1_stored_data_proto_init()
 	file_flowrensic_v1_workflow_history_proto_init()
+	file_flowrensic_v1_workflow_reports_proto_init()
 	file_flowrensic_v1_workflow_types_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

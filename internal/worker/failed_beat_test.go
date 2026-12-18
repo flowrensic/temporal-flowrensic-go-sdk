@@ -7,7 +7,7 @@ import (
 	"connectrpc.com/connect"
 )
 
-// FPP-140-T67: a tick whose WorkerBeat Flowrensic does not take does nothing
+// A tick whose WorkerBeat Flowrensic does not take does nothing
 // more: no scrape of the engine or the worker, no forwarding call and no
 // history read from the engine. Once the beat is taken, the tick does all of
 // it again.

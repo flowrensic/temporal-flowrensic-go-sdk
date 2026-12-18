@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// FPP-140-T73: past 10,000 runs the run dropped is the one heard of least
+// Past 10,000 runs the run dropped is the one heard of least
 // lately: an attempt of a run moves it to the back, so a run still at work is
 // kept.
 func TestFPP140T73PastTenThousandRunsTheLeastLatelyHeardIsDropped(t *testing.T) {

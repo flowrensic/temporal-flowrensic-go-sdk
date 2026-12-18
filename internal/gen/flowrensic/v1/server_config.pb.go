@@ -228,7 +228,7 @@ type GetServerConfigResponse struct {
 	StartedAt *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
 	// What the setup may use, worked out from its license key at start.
 	License *License `protobuf:"bytes,11,opt,name=license,proto3" json:"license,omitempty"`
-	// Whether the usage count is sent, and the last count sent, FPP-301-R11.
+	// Whether the usage count is sent, and the last count sent.
 	UsageCount    *UsageCount `protobuf:"bytes,12,opt,name=usage_count,json=usageCount,proto3" json:"usage_count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -348,7 +348,7 @@ func (x *GetServerConfigResponse) GetUsageCount() *UsageCount {
 	return nil
 }
 
-// The usage count of the setup, FPP-301.
+// The usage count of the setup.
 type UsageCount struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Whether the server sends the count.
@@ -502,7 +502,7 @@ func (x *UsageCountSent) GetError() string {
 	return ""
 }
 
-// The license of the setup, FPP-300.
+// The license of the setup.
 type License struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// none (no key), valid, expired (within the 14 days after expiry) or ended

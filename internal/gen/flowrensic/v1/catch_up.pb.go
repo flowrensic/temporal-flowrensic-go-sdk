@@ -68,7 +68,7 @@ func (x *GetCatchUpRequest) GetPage() *PageRequest {
 }
 
 // The last catch-up of one namespace: the pulling of old runs after the
-// puller fell behind, as after a deploy, FPP-138-R09.
+// puller fell behind, as after a deploy.
 type NamespaceCatchUp struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	NamespaceId string                 `protobuf:"bytes,1,opt,name=namespace_id,json=namespaceId,proto3" json:"namespace_id,omitempty"`

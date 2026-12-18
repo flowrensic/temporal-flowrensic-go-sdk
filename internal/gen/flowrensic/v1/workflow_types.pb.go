@@ -22,7 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// WorkflowTypeRow is one workflow type over a time range, FPP-011-R01. A has_
+// WorkflowTypeRow is one workflow type over a time range. A has_
 // field is false when there was nothing to work its numbers out from.
 type WorkflowTypeRow struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
@@ -46,18 +46,17 @@ type WorkflowTypeRow struct {
 	HasEvents           bool                   `protobuf:"varint,16,opt,name=has_events,json=hasEvents,proto3" json:"has_events,omitempty"`
 	Findings            int64                  `protobuf:"varint,17,opt,name=findings,proto3" json:"findings,omitempty"`
 	// billable_events is the events of the billable set whose engine time is in
-	// the range, whenever their run started, FPP-011-R04.
+	// the range, whenever their run started.
 	BillableEvents int64 `protobuf:"varint,18,opt,name=billable_events,json=billableEvents,proto3" json:"billable_events,omitempty"`
 	// billable_per_run is billable_events over the runs with an event in the
 	// range, with one decimal.
 	BillablePerRun float64 `protobuf:"fixed64,19,opt,name=billable_per_run,json=billablePerRun,proto3" json:"billable_per_run,omitempty"`
 	HasBillable    bool    `protobuf:"varint,20,opt,name=has_billable,json=hasBillable,proto3" json:"has_billable,omitempty"`
 	// cost_usd is the approximate cost of billable_events in US dollars, at
-	// the price of CostSummary, FPP-077-R05.
+	// the price of CostSummary.
 	CostUsd float64 `protobuf:"fixed64,21,opt,name=cost_usd,json=costUsd,proto3" json:"cost_usd,omitempty"`
 	// task_queues are the queues the type ran on in the range, and
-	// worker_names the names of the workers on those queues, each sorted,
-	// FPP-011-R06.
+	// worker_names the names of the workers on those queues, each sorted.
 	TaskQueues    []string `protobuf:"bytes,22,rep,name=task_queues,json=taskQueues,proto3" json:"task_queues,omitempty"`
 	WorkerNames   []string `protobuf:"bytes,23,rep,name=worker_names,json=workerNames,proto3" json:"worker_names,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -256,7 +255,7 @@ func (x *WorkflowTypeRow) GetWorkerNames() []string {
 }
 
 // CostSummary is the approximate cost of every workflow type over windows
-// that end now, whatever the range of the table, FPP-077-R04. A window is
+// that end now, whatever the range of the table. A window is
 // FLOWRENSIC_COST_WINDOW long, a month by default.
 type CostSummary struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -441,7 +440,7 @@ type ListWorkflowTypesRequest struct {
 	// when nothing is stored.
 	AllStored bool `protobuf:"varint,4,opt,name=all_stored,json=allStored,proto3" json:"all_stored,omitempty"`
 	// worker_name keeps only the types that worker runs, matched as written.
-	// Empty is every type, FPP-011-R07.
+	// Empty is every type.
 	WorkerName string `protobuf:"bytes,5,opt,name=worker_name,json=workerName,proto3" json:"worker_name,omitempty"`
 	// The page of the list asked for.
 	Page          *PageRequest `protobuf:"bytes,6,opt,name=page,proto3" json:"page,omitempty"`
@@ -625,7 +624,7 @@ func (x *ListWorkflowTypesResponse) GetPage() *PageResponse {
 }
 
 // WorkflowMessage is the signals, updates or queries of one name a type
-// received, FPP-011-R02.
+// received.
 type WorkflowMessage struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// kind is signal, update or query.
@@ -713,8 +712,7 @@ func (x *WorkflowMessage) GetNoAnswer() int64 {
 	return 0
 }
 
-// WorkflowActivity is one activity a type calls under one setting,
-// FPP-011-R03.
+// WorkflowActivity is one activity a type calls under one setting.
 type WorkflowActivity struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	Stats        *ActivityStats         `protobuf:"bytes,1,opt,name=stats,proto3" json:"stats,omitempty"`

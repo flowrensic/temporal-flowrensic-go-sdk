@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// FPP-140-T59: the queries are counted per namespace, workflow type, query
+// The queries are counted per namespace, workflow type, query
 // name and minute, answered and failed apart.
 func TestFPP140T59QueryCounts(t *testing.T) {
 	at := time.Date(2026, 11, 18, 10, 0, 30, 0, time.UTC)

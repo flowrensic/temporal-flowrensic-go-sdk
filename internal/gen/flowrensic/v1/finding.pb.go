@@ -61,91 +61,90 @@ const (
 	FindingClass_FINDING_CLASS_NAMESPACE_THROTTLED                   FindingClass = 47
 	FindingClass_FINDING_CLASS_ENGINE_METRICS_NOT_SET_UP             FindingClass = 48
 	FindingClass_FINDING_CLASS_ACTIVITY_NEAR_TIMEOUT                 FindingClass = 50
-	// The setup problems of FPP-124-R05.
+	// The setup problems that stop engine metrics from coming in.
 	FindingClass_FINDING_CLASS_ENGINE_REFUSES_FLOWRENSIC FindingClass = 52
 	FindingClass_FINDING_CLASS_ENGINE_UNREACHABLE        FindingClass = 53
 	FindingClass_FINDING_CLASS_WORKER_REPORTS_REFUSED    FindingClass = 54
 	FindingClass_FINDING_CLASS_NAMESPACE_NOT_FOUND       FindingClass = 55
 	FindingClass_FINDING_CLASS_ENV_WITHOUT_NAMESPACE     FindingClass = 56
-	// The e2e test findings of FPP-105-R10 and FPP-105-R11.
+	// The e2e test findings of the deploys.
 	FindingClass_FINDING_CLASS_DEPLOY_E2E_MET_OLD_WORKERS FindingClass = 58
 	FindingClass_FINDING_CLASS_DEPLOY_E2E_LOST_ATTEMPTS   FindingClass = 59
-	// An open run that nothing inside can wake, quiet past its threshold,
-	// FPP-132.
+	// An open run that nothing inside can wake, quiet past its threshold.
 	FindingClass_FINDING_CLASS_RUN_STUCK_FORGOTTEN FindingClass = 60
 	// A replay that ran with other workflow interceptors than the workers of
-	// its env, and a version that changed them while runs were open, FPP-131.
+	// its env, and a version that changed them while runs were open.
 	FindingClass_FINDING_CLASS_REPLAY_INTERCEPTORS_DIFFER          FindingClass = 61
 	FindingClass_FINDING_CLASS_INTERCEPTORS_CHANGED_WITH_RUNS_OPEN FindingClass = 62
 	FindingClass_FINDING_CLASS_FLOWRENSIC_JOB_STOPPED              FindingClass = 64
-	// The work waiting of a Flowrensic job that keeps growing, FPP-135-R19.
+	// The work waiting of a Flowrensic job that keeps growing.
 	FindingClass_FINDING_CLASS_FLOWRENSIC_JOB_BACKLOG_GROWING FindingClass = 67
 	// A stored history Flowrensic cannot read, so its events are left out of
-	// the billable counts and the cost, FPP-077-R04.
+	// the billable counts and the cost.
 	FindingClass_FINDING_CLASS_STORED_HISTORY_UNREADABLE FindingClass = 68
 	// Workers of one env on more than one SDK version of one language for over an hour.
 	FindingClass_FINDING_CLASS_WORKER_SDK_VERSIONS_MIXED FindingClass = 69
-	// Flowrensic refuses the calls of a worker whose body passes the request limit, FPP-124-R05.
+	// Flowrensic refuses the calls of a worker whose body passes the request limit.
 	FindingClass_FINDING_CLASS_WORKER_REPORTS_TOO_LARGE FindingClass = 70
 	// A run history with too many events, one that takes too much storage, and
-	// one payload close to the size limit, FPP-014-R03 to R06.
+	// one payload close to the size limit.
 	FindingClass_FINDING_CLASS_HISTORY_TOO_LONG             FindingClass = 71
 	FindingClass_FINDING_CLASS_HISTORY_STORAGE_TOO_LARGE    FindingClass = 72
 	FindingClass_FINDING_CLASS_INDIVIDUAL_PAYLOAD_TOO_LARGE FindingClass = 73
 	FindingClass_FINDING_CLASS_RUN_STUCK_WAITING            FindingClass = 74
-	// A worker whose polls mostly come back empty, FPP-184-R03.
+	// A worker whose polls mostly come back empty.
 	FindingClass_FINDING_CLASS_WORKER_POLLERS_TOO_MANY FindingClass = 76
-	// Tasks that wait while the worker has free slots, FPP-184-R04.
+	// Tasks that wait while the worker has free slots.
 	FindingClass_FINDING_CLASS_WORKER_POLLERS_TOO_FEW FindingClass = 77
-	// An activity whose start to close timeout is at or below its p99 run time, FPP-005-R03.
+	// An activity whose start to close timeout is at or below its p99 run time.
 	FindingClass_FINDING_CLASS_ACTIVITY_TIMEOUT_TOO_SHORT FindingClass = 78
-	// An activity whose start to close timeout is more than ten times its p99 run time, FPP-005-R04.
+	// An activity whose start to close timeout is more than ten times its p99 run time.
 	FindingClass_FINDING_CLASS_ACTIVITY_TIMEOUT_TOO_LONG FindingClass = 79
-	// An activity whose schedule to start timeout fired: no worker picked it up, FPP-175-R03.
+	// An activity whose schedule to start timeout fired: no worker picked it up.
 	FindingClass_FINDING_CLASS_ACTIVITY_TIMED_OUT_WAITING_FOR_WORKER FindingClass = 80
-	// An activity whose heartbeat timeout fired: the worker died, or the code does not heartbeat, FPP-175-R04.
+	// An activity whose heartbeat timeout fired: the worker died, or the code does not heartbeat.
 	FindingClass_FINDING_CLASS_ACTIVITY_TIMED_OUT_MISSING_HEARTBEAT FindingClass = 81
-	// An activity whose start to close or schedule to close timeout fired, FPP-175-R05.
+	// An activity whose start to close or schedule to close timeout fired.
 	FindingClass_FINDING_CLASS_ACTIVITY_TIMED_OUT_RUNNING_TOO_LONG FindingClass = 82
-	// The engine's shards keep moving between hosts, on a self-hosted server, FPP-195-R04.
+	// The engine's shards keep moving between hosts, on a self-hosted server.
 	FindingClass_FINDING_CLASS_ENGINE_SHARDS_MOVING FindingClass = 83
-	// The engine returns errors, FPP-195-R05.
+	// The engine returns errors.
 	FindingClass_FINDING_CLASS_ENGINE_RETURNING_ERRORS FindingClass = 84
-	// Calls to the engine are slow, FPP-195-R06.
+	// Calls to the engine are slow.
 	FindingClass_FINDING_CLASS_ENGINE_CALLS_SLOW FindingClass = 85
-	// CPU used by Flowrensic servers stayed over its limit, FPP-217-R04.
+	// CPU used by Flowrensic servers stayed over its limit.
 	FindingClass_FINDING_CLASS_FLOWRENSIC_SERVER_CPU_HIGH FindingClass = 86
-	// Memory used by Flowrensic servers stayed over its limit, FPP-217-R05.
+	// Memory used by Flowrensic servers stayed over its limit.
 	FindingClass_FINDING_CLASS_FLOWRENSIC_SERVER_MEMORY_HIGH FindingClass = 87
-	// Pool wait, database connections or refused connections stayed over their limit, FPP-217-R06.
+	// Pool wait, database connections or refused connections stayed over their limit.
 	FindingClass_FINDING_CLASS_FLOWRENSIC_DB_POOL_EXHAUSTED FindingClass = 88
-	// Request time or requests running at once stayed over their limit, FPP-217-R07.
+	// Request time or requests running at once stayed over their limit.
 	FindingClass_FINDING_CLASS_FLOWRENSIC_REQUESTS_LAG FindingClass = 89
-	// One workflow or task queue got more calls at once than it can take, FPP-193-R01.
+	// One workflow or task queue got more calls at once than it can take.
 	FindingClass_FINDING_CLASS_NAMESPACE_RESOURCE_TOO_BUSY FindingClass = 90
-	// The engine's database calls fail, FPP-194-R03.
+	// The engine's database calls fail.
 	FindingClass_FINDING_CLASS_ENGINE_DATABASE_FAILING FindingClass = 91
-	// The engine's database calls answer slowly on average, FPP-194-R03.
+	// The engine's database calls answer slowly on average.
 	FindingClass_FINDING_CLASS_ENGINE_DATABASE_SLOW FindingClass = 92
-	// The engine metrics of an env or an instance stopped arriving, FPP-124-R06.
+	// The engine metrics of an env or an instance stopped arriving.
 	FindingClass_FINDING_CLASS_DATA_STOPPED_ENGINE_METRICS FindingClass = 93
-	// Histories stopped arriving while activity events went on, FPP-124-R06.
+	// Histories stopped arriving while activity events went on.
 	FindingClass_FINDING_CLASS_DATA_STOPPED_HISTORIES FindingClass = 94
-	// Every worker of an env or an instance stopped sending worker metrics, FPP-124-R06.
+	// Every worker of an env or an instance stopped sending worker metrics.
 	FindingClass_FINDING_CLASS_DATA_STOPPED_WORKER_METRICS FindingClass = 95
-	// Activity events stopped arriving while histories went on, FPP-124-R06.
+	// Activity events stopped arriving while histories went on.
 	FindingClass_FINDING_CLASS_DATA_STOPPED_ACTIVITY_EVENTS FindingClass = 96
-	// One worker stopped sending while other workers of its env still send, FPP-124-R06.
+	// One worker stopped sending while other workers of its env still send.
 	FindingClass_FINDING_CLASS_WORKER_WENT_SILENT FindingClass = 97
-	// The pollers waiting at once in a namespace near its Temporal Cloud poller limit, FPP-196-R02.
+	// The pollers waiting at once in a namespace near its Temporal Cloud poller limit.
 	FindingClass_FINDING_CLASS_NAMESPACE_NEAR_POLLER_LIMIT FindingClass = 98
-	// A workflow task whose start to close timeout fired: a worker took it and did not finish in time, FPP-172-R04.
+	// A workflow task whose start to close timeout fired: a worker took it and did not finish in time.
 	FindingClass_FINDING_CLASS_WORKFLOW_TASK_TIMED_OUT_RUNNING_TOO_LONG FindingClass = 99
-	// A workflow task whose schedule to start timeout fired: its sticky worker did not take it, FPP-172-R04.
+	// A workflow task whose schedule to start timeout fired: its sticky worker did not take it.
 	FindingClass_FINDING_CLASS_WORKFLOW_TASK_TIMED_OUT_WAITING_FOR_WORKER FindingClass = 100
-	// A workflow type whose cost per run grew from the cost window before to the last one, FPP-274-R01.
+	// A workflow type whose cost per run grew from the cost window before to the last one.
 	FindingClass_FINDING_CLASS_WORKFLOW_COST_PER_RUN_GREW FindingClass = 101
-	// A stuck run with signals that arrived after its workflow code last ran and were never read, FPP-155-R01.
+	// A stuck run with signals that arrived after its workflow code last ran and were never read.
 	FindingClass_FINDING_CLASS_UNREAD_SIGNALS FindingClass = 102
 	// Queries to a stuck run failed or timed out, so callers cannot read its state.
 	FindingClass_FINDING_CLASS_FAILED_QUERIES FindingClass = 103
@@ -153,6 +152,8 @@ const (
 	FindingClass_FINDING_CLASS_UNFINISHED_UPDATES FindingClass = 104
 	// A schedule to close timeout of the activity fired. The whole activity, all its retries included, took longer than it may, because its attempts kept failing or are too slow.
 	FindingClass_FINDING_CLASS_ACTIVITY_TIMED_OUT_RETRYING_TOO_LONG FindingClass = 105
+	// The engine metrics a worker forwards for an env are bigger than the size limit in one forward.
+	FindingClass_FINDING_CLASS_FORWARDED_METRICS_TOO_BIG FindingClass = 108
 )
 
 // Enum value maps for FindingClass.
@@ -241,6 +242,7 @@ var (
 		103: "FINDING_CLASS_FAILED_QUERIES",
 		104: "FINDING_CLASS_UNFINISHED_UPDATES",
 		105: "FINDING_CLASS_ACTIVITY_TIMED_OUT_RETRYING_TOO_LONG",
+		108: "FINDING_CLASS_FORWARDED_METRICS_TOO_BIG",
 	}
 	FindingClass_value = map[string]int32{
 		"FINDING_CLASS_UNSPECIFIED":                                0,
@@ -326,6 +328,7 @@ var (
 		"FINDING_CLASS_FAILED_QUERIES":                             103,
 		"FINDING_CLASS_UNFINISHED_UPDATES":                         104,
 		"FINDING_CLASS_ACTIVITY_TIMED_OUT_RETRYING_TOO_LONG":       105,
+		"FINDING_CLASS_FORWARDED_METRICS_TOO_BIG":                  108,
 	}
 )
 
@@ -523,7 +526,9 @@ func (RuleStatus) EnumDescriptor() ([]byte, []int) {
 }
 
 // FindingStatus is worked out from the current episode of a finding, never
-// set by hand (FPP-120-R09): active while it goes on, quiet after.
+// set by hand: active while it goes on, quiet after. A finding
+// quiet from the moment it was raised is active for a time after it was
+// raised.
 type FindingStatus int32
 
 const (
@@ -573,7 +578,7 @@ func (FindingStatus) EnumDescriptor() ([]byte, []int) {
 	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{4}
 }
 
-// Evidence is one observation of a finding (FPP-158-R28): one thing a rule
+// Evidence is one observation of a finding: one thing a rule
 // saw, at the time of the data, of one unit inside the subject, such as a
 // run or a worker process.
 type Evidence struct {
@@ -603,7 +608,9 @@ type Evidence struct {
 	Rule        string `protobuf:"bytes,11,opt,name=rule,proto3" json:"rule,omitempty"`
 	RuleVersion string `protobuf:"bytes,12,opt,name=rule_version,json=ruleVersion,proto3" json:"rule_version,omitempty"`
 	// The number of the episode it belongs to.
-	Episode       int32 `protobuf:"varint,13,opt,name=episode,proto3" json:"episode,omitempty"`
+	Episode int32 `protobuf:"varint,13,opt,name=episode,proto3" json:"episode,omitempty"`
+	// What the rule wrote of its unit, such as the details of one run.
+	Details       map[string]string `protobuf:"bytes,14,rep,name=details,proto3" json:"details,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -729,8 +736,15 @@ func (x *Evidence) GetEpisode() int32 {
 	return 0
 }
 
+func (x *Evidence) GetDetails() map[string]string {
+	if x != nil {
+		return x.Details
+	}
+	return nil
+}
+
 // FindingEpisode is one stretch of time while the problem of a finding was
-// going on (FPP-158-R27).
+// going on.
 type FindingEpisode struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Its number, 1 for the first, by start time.
@@ -738,7 +752,7 @@ type FindingEpisode struct {
 	StartedAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
 	// The time of its newest observation.
 	LastSeenAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=last_seen_at,json=lastSeenAt,proto3" json:"last_seen_at,omitempty"`
-	// When it ended and why (FPP-158-R35): quiet, cleared, gone, once,
+	// When it ended and why: quiet, cleared, gone, once,
 	// deploy, won over, rule retired or turned off. Empty while it goes on.
 	EndedAt   *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=ended_at,json=endedAt,proto3" json:"ended_at,omitempty"`
 	EndReason string                 `protobuf:"bytes,5,opt,name=end_reason,json=endReason,proto3" json:"end_reason,omitempty"`
@@ -854,7 +868,9 @@ type Finding struct {
 	// The full url that opens the finding in the UI: the base url of the UI,
 	// then /findings?finding= and the id.
 	Url string `protobuf:"bytes,13,opt,name=url,proto3" json:"url,omitempty"`
-	// Active while its current episode goes on, quiet after (FPP-120-R09).
+	// Active while its current episode goes on, quiet after. A
+	// finding quiet from the moment it was raised is active for
+	// FLOWRENSIC_FINDING_ACTIVE_AFTER_RAISE after it was raised.
 	// Never unspecified on a finding the server gives.
 	Status FindingStatus `protobuf:"varint,18,opt,name=status,proto3,enum=flowrensic.v1.FindingStatus" json:"status,omitempty"`
 	// MistakenAt is when a new version of the finding's rule took it back,
@@ -873,22 +889,21 @@ type Finding struct {
 	// The version text of the rule that raised the finding, when it was first
 	// written: the rule's number, then each setting as name=value, joined by ;.
 	RuleVersion string `protobuf:"bytes,28,opt,name=rule_version,json=ruleVersion,proto3" json:"rule_version,omitempty"`
-	// How the rule engine knows the problem is still there (FPP-158-R29):
+	// How the rule engine knows the problem is still there:
 	// quiet, state or once.
 	HoldsBy string `protobuf:"bytes,29,opt,name=holds_by,json=holdsBy,proto3" json:"holds_by,omitempty"`
 	// The current episode, the one that starts last.
 	Episode *FindingEpisode `protobuf:"bytes,30,opt,name=episode,proto3" json:"episode,omitempty"`
-	// The times of the first and the newest observation of every episode
-	// (FPP-158-R05).
+	// The times of the first and the newest observation of every episode.
 	FirstSeenAt *timestamppb.Timestamp `protobuf:"bytes,31,opt,name=first_seen_at,json=firstSeenAt,proto3" json:"first_seen_at,omitempty"`
 	LastSeenAt  *timestamppb.Timestamp `protobuf:"bytes,32,opt,name=last_seen_at,json=lastSeenAt,proto3" json:"last_seen_at,omitempty"`
-	// The parts of its key (FPP-158-R33): the env, the namespace, the
+	// The parts of its key: the env, the namespace, the
 	// subject and the fingerprint, each empty when the key has none.
 	Env         string `protobuf:"bytes,33,opt,name=env,proto3" json:"env,omitempty"`
 	Namespace   string `protobuf:"bytes,34,opt,name=namespace,proto3" json:"namespace,omitempty"`
 	Subject     string `protobuf:"bytes,35,opt,name=subject,proto3" json:"subject,omitempty"`
 	Fingerprint string `protobuf:"bytes,36,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
-	// Whether a mark the user put matches the finding (FPP-305-R04): it is
+	// Whether a mark the user put matches the finding: it is
 	// still raised and stored, and the Findings page shows it only with Show
 	// silenced on.
 	Silenced      bool `protobuf:"varint,37,opt,name=silenced,proto3" json:"silenced,omitempty"`
@@ -1164,7 +1179,7 @@ type ListFindingsRequest struct {
 	// when left unspecified. Read only when neither key is given.
 	Group FindingGroup `protobuf:"varint,17,opt,name=group,proto3,enum=flowrensic.v1.FindingGroup" json:"group,omitempty"`
 	// Gives only the silenced findings when set, and leaves them out when
-	// unset (FPP-305-R05). Read only when neither key is given.
+	// unset. Read only when neither key is given.
 	Silenced      bool `protobuf:"varint,19,opt,name=silenced,proto3" json:"silenced,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1587,130 +1602,6 @@ func (x *CountFindingGroupsResponse) GetGroups() []*FindingGroupCount {
 	return nil
 }
 
-// ExportFindingsRequest asks for the findings ListFindings answers for the
-// same request, keys, filters, sort and page included (FPP-165-R03).
-type ExportFindingsRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	List  *ListFindingsRequest   `protobuf:"bytes,1,opt,name=list,proto3" json:"list,omitempty"`
-	// The format of the document (FPP-165-R05): flowrensic-finding-format,
-	// the finding format of FPP-165, which empty means too; ocsf, a JSON array of OCSF
-	// Detection Finding records; or sarif, one SARIF 2.1.0 log.
-	Format        string `protobuf:"bytes,2,opt,name=format,proto3" json:"format,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ExportFindingsRequest) Reset() {
-	*x = ExportFindingsRequest{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ExportFindingsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ExportFindingsRequest) ProtoMessage() {}
-
-func (x *ExportFindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ExportFindingsRequest.ProtoReflect.Descriptor instead.
-func (*ExportFindingsRequest) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *ExportFindingsRequest) GetList() *ListFindingsRequest {
-	if x != nil {
-		return x.List
-	}
-	return nil
-}
-
-func (x *ExportFindingsRequest) GetFormat() string {
-	if x != nil {
-		return x.Format
-	}
-	return ""
-}
-
-type ExportFindingsResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The findings of the page as one document in the format asked for, as
-	// JSON.
-	Document string `protobuf:"bytes,1,opt,name=document,proto3" json:"document,omitempty"`
-	// Whether the list goes on after this page, and how to ask for the next.
-	Page *PageResponse `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
-	// The URL of the JSON Schema of the document on flowrensic.com, the one
-	// place the schemas are stored: the schema of flowrensic-finding-format, or
-	// our copy of the official schema of the OCSF or SARIF version the document
-	// follows.
-	SchemaUrl     string `protobuf:"bytes,3,opt,name=schema_url,json=schemaUrl,proto3" json:"schema_url,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ExportFindingsResponse) Reset() {
-	*x = ExportFindingsResponse{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ExportFindingsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ExportFindingsResponse) ProtoMessage() {}
-
-func (x *ExportFindingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ExportFindingsResponse.ProtoReflect.Descriptor instead.
-func (*ExportFindingsResponse) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *ExportFindingsResponse) GetDocument() string {
-	if x != nil {
-		return x.Document
-	}
-	return ""
-}
-
-func (x *ExportFindingsResponse) GetPage() *PageResponse {
-	if x != nil {
-		return x.Page
-	}
-	return nil
-}
-
-func (x *ExportFindingsResponse) GetSchemaUrl() string {
-	if x != nil {
-		return x.SchemaUrl
-	}
-	return ""
-}
-
 type ListThresholdsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -1719,7 +1610,7 @@ type ListThresholdsRequest struct {
 
 func (x *ListThresholdsRequest) Reset() {
 	*x = ListThresholdsRequest{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[10]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1731,7 +1622,7 @@ func (x *ListThresholdsRequest) String() string {
 func (*ListThresholdsRequest) ProtoMessage() {}
 
 func (x *ListThresholdsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[10]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1744,7 +1635,7 @@ func (x *ListThresholdsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListThresholdsRequest.ProtoReflect.Descriptor instead.
 func (*ListThresholdsRequest) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{10}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{8}
 }
 
 // One threshold. The default and the value are written the way the env
@@ -1761,7 +1652,7 @@ type Threshold struct {
 
 func (x *Threshold) Reset() {
 	*x = Threshold{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[11]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1773,7 +1664,7 @@ func (x *Threshold) String() string {
 func (*Threshold) ProtoMessage() {}
 
 func (x *Threshold) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[11]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1786,7 +1677,7 @@ func (x *Threshold) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Threshold.ProtoReflect.Descriptor instead.
 func (*Threshold) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{11}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Threshold) GetEnvVariable() string {
@@ -1826,7 +1717,7 @@ type ListThresholdsResponse struct {
 
 func (x *ListThresholdsResponse) Reset() {
 	*x = ListThresholdsResponse{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[12]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1838,7 +1729,7 @@ func (x *ListThresholdsResponse) String() string {
 func (*ListThresholdsResponse) ProtoMessage() {}
 
 func (x *ListThresholdsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[12]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1851,7 +1742,7 @@ func (x *ListThresholdsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListThresholdsResponse.ProtoReflect.Descriptor instead.
 func (*ListThresholdsResponse) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{12}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListThresholdsResponse) GetThresholds() []*Threshold {
@@ -1875,7 +1766,7 @@ type GetFindingRequest struct {
 
 func (x *GetFindingRequest) Reset() {
 	*x = GetFindingRequest{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[13]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1887,7 +1778,7 @@ func (x *GetFindingRequest) String() string {
 func (*GetFindingRequest) ProtoMessage() {}
 
 func (x *GetFindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[13]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1900,7 +1791,7 @@ func (x *GetFindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFindingRequest.ProtoReflect.Descriptor instead.
 func (*GetFindingRequest) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{13}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetFindingRequest) GetId() string {
@@ -1936,7 +1827,7 @@ type GetFindingResponse struct {
 
 func (x *GetFindingResponse) Reset() {
 	*x = GetFindingResponse{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[14]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1948,7 +1839,7 @@ func (x *GetFindingResponse) String() string {
 func (*GetFindingResponse) ProtoMessage() {}
 
 func (x *GetFindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[14]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1961,7 +1852,7 @@ func (x *GetFindingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFindingResponse.ProtoReflect.Descriptor instead.
 func (*GetFindingResponse) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{14}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetFindingResponse) GetFinding() *Finding {
@@ -1979,7 +1870,7 @@ func (x *GetFindingResponse) GetRunsPage() *PageResponse {
 }
 
 // ListFindingEpisodesRequest asks for the episodes of one finding, newest
-// first (FPP-112-R34).
+// first.
 type ListFindingEpisodesRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	FindingId string                 `protobuf:"bytes,1,opt,name=finding_id,json=findingId,proto3" json:"finding_id,omitempty"`
@@ -1991,7 +1882,7 @@ type ListFindingEpisodesRequest struct {
 
 func (x *ListFindingEpisodesRequest) Reset() {
 	*x = ListFindingEpisodesRequest{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[15]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2003,7 +1894,7 @@ func (x *ListFindingEpisodesRequest) String() string {
 func (*ListFindingEpisodesRequest) ProtoMessage() {}
 
 func (x *ListFindingEpisodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[15]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2016,7 +1907,7 @@ func (x *ListFindingEpisodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFindingEpisodesRequest.ProtoReflect.Descriptor instead.
 func (*ListFindingEpisodesRequest) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{15}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ListFindingEpisodesRequest) GetFindingId() string {
@@ -2046,7 +1937,7 @@ type ListFindingEpisodesResponse struct {
 
 func (x *ListFindingEpisodesResponse) Reset() {
 	*x = ListFindingEpisodesResponse{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[16]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2058,7 +1949,7 @@ func (x *ListFindingEpisodesResponse) String() string {
 func (*ListFindingEpisodesResponse) ProtoMessage() {}
 
 func (x *ListFindingEpisodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[16]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2071,7 +1962,7 @@ func (x *ListFindingEpisodesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFindingEpisodesResponse.ProtoReflect.Descriptor instead.
 func (*ListFindingEpisodesResponse) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{16}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListFindingEpisodesResponse) GetEpisodes() []*FindingEpisode {
@@ -2089,7 +1980,7 @@ func (x *ListFindingEpisodesResponse) GetPage() *PageResponse {
 }
 
 // ListFindingObservationsRequest asks for the observations of one episode
-// of a finding, newest first (FPP-112-R34).
+// of a finding, newest first.
 type ListFindingObservationsRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	FindingId string                 `protobuf:"bytes,1,opt,name=finding_id,json=findingId,proto3" json:"finding_id,omitempty"`
@@ -2103,7 +1994,7 @@ type ListFindingObservationsRequest struct {
 
 func (x *ListFindingObservationsRequest) Reset() {
 	*x = ListFindingObservationsRequest{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[17]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2115,7 +2006,7 @@ func (x *ListFindingObservationsRequest) String() string {
 func (*ListFindingObservationsRequest) ProtoMessage() {}
 
 func (x *ListFindingObservationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[17]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2128,7 +2019,7 @@ func (x *ListFindingObservationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFindingObservationsRequest.ProtoReflect.Descriptor instead.
 func (*ListFindingObservationsRequest) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{17}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListFindingObservationsRequest) GetFindingId() string {
@@ -2163,7 +2054,7 @@ type ListFindingObservationsResponse struct {
 
 func (x *ListFindingObservationsResponse) Reset() {
 	*x = ListFindingObservationsResponse{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[18]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2175,7 +2066,7 @@ func (x *ListFindingObservationsResponse) String() string {
 func (*ListFindingObservationsResponse) ProtoMessage() {}
 
 func (x *ListFindingObservationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[18]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2188,7 +2079,7 @@ func (x *ListFindingObservationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFindingObservationsResponse.ProtoReflect.Descriptor instead.
 func (*ListFindingObservationsResponse) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{18}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListFindingObservationsResponse) GetObservations() []*Evidence {
@@ -2206,12 +2097,12 @@ func (x *ListFindingObservationsResponse) GetPage() *PageResponse {
 }
 
 // SilenceFindingRequest puts a mark on a stored finding, to silence it as
-// expected behaviour (FPP-305-R02).
+// expected behaviour.
 type SilenceFindingRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// Puts the fingerprint of the finding in the mark too, to silence only this
-	// exact case (FPP-305-R08). Unset, the mark holds its class, env,
+	// exact case. Unset, the mark holds its class, env,
 	// namespace and workflow type.
 	Exact         bool `protobuf:"varint,2,opt,name=exact,proto3" json:"exact,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -2220,7 +2111,7 @@ type SilenceFindingRequest struct {
 
 func (x *SilenceFindingRequest) Reset() {
 	*x = SilenceFindingRequest{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[19]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2232,7 +2123,7 @@ func (x *SilenceFindingRequest) String() string {
 func (*SilenceFindingRequest) ProtoMessage() {}
 
 func (x *SilenceFindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[19]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2245,7 +2136,7 @@ func (x *SilenceFindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SilenceFindingRequest.ProtoReflect.Descriptor instead.
 func (*SilenceFindingRequest) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{19}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SilenceFindingRequest) GetId() string {
@@ -2272,7 +2163,7 @@ type SilenceFindingResponse struct {
 
 func (x *SilenceFindingResponse) Reset() {
 	*x = SilenceFindingResponse{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[20]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2284,7 +2175,7 @@ func (x *SilenceFindingResponse) String() string {
 func (*SilenceFindingResponse) ProtoMessage() {}
 
 func (x *SilenceFindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[20]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2297,7 +2188,7 @@ func (x *SilenceFindingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SilenceFindingResponse.ProtoReflect.Descriptor instead.
 func (*SilenceFindingResponse) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{20}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SilenceFindingResponse) GetFinding() *Finding {
@@ -2308,7 +2199,7 @@ func (x *SilenceFindingResponse) GetFinding() *Finding {
 }
 
 // UnsilenceFindingRequest takes off a silenced finding every mark that
-// matches it (FPP-305-R09).
+// matches it.
 type UnsilenceFindingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2318,7 +2209,7 @@ type UnsilenceFindingRequest struct {
 
 func (x *UnsilenceFindingRequest) Reset() {
 	*x = UnsilenceFindingRequest{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[21]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2330,7 +2221,7 @@ func (x *UnsilenceFindingRequest) String() string {
 func (*UnsilenceFindingRequest) ProtoMessage() {}
 
 func (x *UnsilenceFindingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[21]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2343,7 +2234,7 @@ func (x *UnsilenceFindingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnsilenceFindingRequest.ProtoReflect.Descriptor instead.
 func (*UnsilenceFindingRequest) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{21}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UnsilenceFindingRequest) GetId() string {
@@ -2363,7 +2254,7 @@ type UnsilenceFindingResponse struct {
 
 func (x *UnsilenceFindingResponse) Reset() {
 	*x = UnsilenceFindingResponse{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[22]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2375,7 +2266,7 @@ func (x *UnsilenceFindingResponse) String() string {
 func (*UnsilenceFindingResponse) ProtoMessage() {}
 
 func (x *UnsilenceFindingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[22]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2388,7 +2279,7 @@ func (x *UnsilenceFindingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnsilenceFindingResponse.ProtoReflect.Descriptor instead.
 func (*UnsilenceFindingResponse) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{22}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *UnsilenceFindingResponse) GetFinding() *Finding {
@@ -2398,7 +2289,7 @@ func (x *UnsilenceFindingResponse) GetFinding() *Finding {
 	return nil
 }
 
-// Alert is one current alert of FPP-121: a finding an alert rule raised.
+// Alert is one current alert: a finding an alert rule raised.
 type Alert struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2407,8 +2298,8 @@ type Alert struct {
 	RaisedAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=raised_at,json=raisedAt,proto3" json:"raised_at,omitempty"`
 	// The finding the alert points at, with its url.
 	Finding *Finding `protobuf:"bytes,4,opt,name=finding,proto3" json:"finding,omitempty"`
-	// The number of the episode of the finding the alert belongs to
-	// (FPP-121-R02), and whether that episode is not the first, so the
+	// The number of the episode of the finding the alert belongs to,
+	// and whether that episode is not the first, so the
 	// problem came back.
 	Episode       int32 `protobuf:"varint,5,opt,name=episode,proto3" json:"episode,omitempty"`
 	CameBack      bool  `protobuf:"varint,6,opt,name=came_back,json=cameBack,proto3" json:"came_back,omitempty"`
@@ -2418,7 +2309,7 @@ type Alert struct {
 
 func (x *Alert) Reset() {
 	*x = Alert{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[23]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2430,7 +2321,7 @@ func (x *Alert) String() string {
 func (*Alert) ProtoMessage() {}
 
 func (x *Alert) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[23]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2443,7 +2334,7 @@ func (x *Alert) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Alert.ProtoReflect.Descriptor instead.
 func (*Alert) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{23}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *Alert) GetId() string {
@@ -2501,7 +2392,7 @@ type ListAlertsRequest struct {
 
 func (x *ListAlertsRequest) Reset() {
 	*x = ListAlertsRequest{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[24]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2513,7 +2404,7 @@ func (x *ListAlertsRequest) String() string {
 func (*ListAlertsRequest) ProtoMessage() {}
 
 func (x *ListAlertsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[24]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2526,7 +2417,7 @@ func (x *ListAlertsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAlertsRequest.ProtoReflect.Descriptor instead.
 func (*ListAlertsRequest) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{24}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListAlertsRequest) GetPage() *PageRequest {
@@ -2557,7 +2448,7 @@ type ListAlertsResponse struct {
 
 func (x *ListAlertsResponse) Reset() {
 	*x = ListAlertsResponse{}
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[25]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2569,7 +2460,7 @@ func (x *ListAlertsResponse) String() string {
 func (*ListAlertsResponse) ProtoMessage() {}
 
 func (x *ListAlertsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flowrensic_v1_finding_proto_msgTypes[25]
+	mi := &file_flowrensic_v1_finding_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2582,7 +2473,7 @@ func (x *ListAlertsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAlertsResponse.ProtoReflect.Descriptor instead.
 func (*ListAlertsResponse) Descriptor() ([]byte, []int) {
-	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{25}
+	return file_flowrensic_v1_finding_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListAlertsResponse) GetAlerts() []*Alert {
@@ -2610,7 +2501,7 @@ var File_flowrensic_v1_finding_proto protoreflect.FileDescriptor
 
 const file_flowrensic_v1_finding_proto_rawDesc = "" +
 	"\n" +
-	"\x1bflowrensic/v1/finding.proto\x12\rflowrensic.v1\x1a\x18flowrensic/v1/page.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc6\x03\n" +
+	"\x1bflowrensic/v1/finding.proto\x12\rflowrensic.v1\x1a\x18flowrensic/v1/page.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc2\x04\n" +
 	"\bEvidence\x12\x1b\n" +
 	"\tevent_seq\x18\x01 \x01(\x03R\beventSeq\x12\x12\n" +
 	"\x04note\x18\x02 \x01(\tR\x04note\x12\x15\n" +
@@ -2629,7 +2520,11 @@ const file_flowrensic_v1_finding_proto_rawDesc = "" +
 	"stopReason\x12\x12\n" +
 	"\x04rule\x18\v \x01(\tR\x04rule\x12!\n" +
 	"\frule_version\x18\f \x01(\tR\vruleVersion\x12\x18\n" +
-	"\aepisode\x18\r \x01(\x05R\aepisode\"\xaf\x02\n" +
+	"\aepisode\x18\r \x01(\x05R\aepisode\x12>\n" +
+	"\adetails\x18\x0e \x03(\v2$.flowrensic.v1.Evidence.DetailsEntryR\adetails\x1a:\n" +
+	"\fDetailsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xaf\x02\n" +
 	"\x0eFindingEpisode\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\x05R\x06number\x129\n" +
 	"\n" +
@@ -2724,15 +2619,7 @@ const file_flowrensic_v1_finding_proto_rawDesc = "" +
 	"\x1aCountFindingGroupsResponse\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x05R\x05total\x12-\n" +
 	"\x05worst\x18\x02 \x01(\x0e2\x17.flowrensic.v1.SeverityR\x05worst\x128\n" +
-	"\x06groups\x18\x03 \x03(\v2 .flowrensic.v1.FindingGroupCountR\x06groups\"g\n" +
-	"\x15ExportFindingsRequest\x126\n" +
-	"\x04list\x18\x01 \x01(\v2\".flowrensic.v1.ListFindingsRequestR\x04list\x12\x16\n" +
-	"\x06format\x18\x02 \x01(\tR\x06format\"\x84\x01\n" +
-	"\x16ExportFindingsResponse\x12\x1a\n" +
-	"\bdocument\x18\x01 \x01(\tR\bdocument\x12/\n" +
-	"\x04page\x18\x02 \x01(\v2\x1b.flowrensic.v1.PageResponseR\x04page\x12\x1d\n" +
-	"\n" +
-	"schema_url\x18\x03 \x01(\tR\tschemaUrl\"\x17\n" +
+	"\x06groups\x18\x03 \x03(\v2 .flowrensic.v1.FindingGroupCountR\x06groups\"\x17\n" +
 	"\x15ListThresholdsRequest\"\xa0\x01\n" +
 	"\tThreshold\x12!\n" +
 	"\fenv_variable\x18\x01 \x01(\tR\venvVariable\x125\n" +
@@ -2788,7 +2675,7 @@ const file_flowrensic_v1_finding_proto_rawDesc = "" +
 	"\x12ListAlertsResponse\x12,\n" +
 	"\x06alerts\x18\x01 \x03(\v2\x14.flowrensic.v1.AlertR\x06alerts\x12/\n" +
 	"\x04page\x18\x02 \x01(\v2\x1b.flowrensic.v1.PageResponseR\x04page\x12\x12\n" +
-	"\x04envs\x18\x03 \x03(\tR\x04envs*\xf0$\n" +
+	"\x04envs\x18\x03 \x03(\tR\x04envs*\x85&\n" +
 	"\fFindingClass\x12\x1d\n" +
 	"\x19FINDING_CLASS_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fFINDING_CLASS_RUN_STUCK_FAILING\x10\x01\x12*\n" +
@@ -2873,7 +2760,8 @@ const file_flowrensic_v1_finding_proto_rawDesc = "" +
 	"\x1cFINDING_CLASS_UNREAD_SIGNALS\x10f\x12 \n" +
 	"\x1cFINDING_CLASS_FAILED_QUERIES\x10g\x12$\n" +
 	" FINDING_CLASS_UNFINISHED_UPDATES\x10h\x126\n" +
-	"2FINDING_CLASS_ACTIVITY_TIMED_OUT_RETRYING_TOO_LONG\x10i\"\x04\b\x04\x10\x04\"\x04\b\t\x10\t\"\x04\b\x11\x10\x11\"\x04\b\x14\x10\x14\"\x04\b\x1a\x10\x1a\"\x04\b\x1b\x10\x1b\"\x04\b\x1d\x10\x1d\"\x04\b\x1e\x10\x1e\"\x04\b\"\x10\"\"\x04\b#\x10#\"\x04\b$\x10$\"\x04\b%\x10%\"\x04\b&\x10&\"\x04\b'\x10'\"\x04\b+\x10+\"\x04\b,\x10,\"\x04\b1\x101\"\x04\b3\x103\"\x04\b9\x109\"\x04\b?\x10?\"\x04\bA\x10A\"\x04\bB\x10B\"\x04\bK\x10K*\x1bFINDING_CLASS_HISTORY_BLOAT*&FINDING_CLASS_TIMEOUT_MISCONFIGURATION*%FINDING_CLASS_DEPLOYED_WITHOUT_REPLAY*\"FINDING_CLASS_DEPLOY_REPLAY_FAILED*)FINDING_CLASS_ACTIVITY_OFTEN_NEAR_TIMEOUT*\x1cFINDING_CLASS_WORKER_POLLERS*%FINDING_CLASS_TASK_QUEUE_WAIT_GROWING*(FINDING_CLASS_TASK_QUEUE_BACKLOG_GROWING*&FINDING_CLASS_TASK_QUEUE_WAIT_TOO_LONG*'FINDING_CLASS_ENGINE_CALLS_RATE_LIMITED*-FINDING_CLASS_ENGINE_DATABASE_SLOW_OR_FAILING*$FINDING_CLASS_WORKFLOW_TASK_FAILURES*&FINDING_CLASS_ACTIVITY_TIMEOUTS_RISING*\x1fFINDING_CLASS_HISTORY_TOO_LARGE*%FINDING_CLASS_HISTORY_SERVICE_TROUBLE*$FINDING_CLASS_ACTIVITY_ATTEMPTS_LOST*$FINDING_CLASS_RUN_MESSAGES_UNHANDLED*#FINDING_CLASS_DATA_STOPPED_ARRIVING* FINDING_CLASS_ACTIVITY_TIMED_OUT*\"FINDING_CLASS_UNKNOWN_NAMESPACE_ID*#FINDING_CLASS_FLOWRENSIC_JOB_BEHIND* FINDING_CLASS_SIZE_LIMIT_STOPPED*\x18FINDING_CLASS_OVER_LIMIT*%FINDING_CLASS_WORKFLOW_TASK_TIMED_OUT*\x9e\x01\n" +
+	"2FINDING_CLASS_ACTIVITY_TIMED_OUT_RETRYING_TOO_LONG\x10i\x12+\n" +
+	"'FINDING_CLASS_FORWARDED_METRICS_TOO_BIG\x10l\"\x04\b\x04\x10\x04\"\x04\b\t\x10\t\"\x04\b\x11\x10\x11\"\x04\b\x14\x10\x14\"\x04\b\x1a\x10\x1a\"\x04\b\x1b\x10\x1b\"\x04\b\x1d\x10\x1d\"\x04\b\x1e\x10\x1e\"\x04\b\"\x10\"\"\x04\b#\x10#\"\x04\b$\x10$\"\x04\b%\x10%\"\x04\b&\x10&\"\x04\b'\x10'\"\x04\b+\x10+\"\x04\b,\x10,\"\x04\b1\x101\"\x04\b3\x103\"\x04\b9\x109\"\x04\b?\x10?\"\x04\bA\x10A\"\x04\bB\x10B\"\x04\bK\x10K\"\x04\bj\x10j\"\x04\bk\x10k*\x1bFINDING_CLASS_HISTORY_BLOAT*&FINDING_CLASS_TIMEOUT_MISCONFIGURATION*%FINDING_CLASS_DEPLOYED_WITHOUT_REPLAY*\"FINDING_CLASS_DEPLOY_REPLAY_FAILED*)FINDING_CLASS_ACTIVITY_OFTEN_NEAR_TIMEOUT*\x1cFINDING_CLASS_WORKER_POLLERS*%FINDING_CLASS_TASK_QUEUE_WAIT_GROWING*(FINDING_CLASS_TASK_QUEUE_BACKLOG_GROWING*&FINDING_CLASS_TASK_QUEUE_WAIT_TOO_LONG*'FINDING_CLASS_ENGINE_CALLS_RATE_LIMITED*-FINDING_CLASS_ENGINE_DATABASE_SLOW_OR_FAILING*$FINDING_CLASS_WORKFLOW_TASK_FAILURES*&FINDING_CLASS_ACTIVITY_TIMEOUTS_RISING*\x1fFINDING_CLASS_HISTORY_TOO_LARGE*%FINDING_CLASS_HISTORY_SERVICE_TROUBLE*$FINDING_CLASS_ACTIVITY_ATTEMPTS_LOST*$FINDING_CLASS_RUN_MESSAGES_UNHANDLED*#FINDING_CLASS_DATA_STOPPED_ARRIVING* FINDING_CLASS_ACTIVITY_TIMED_OUT*\"FINDING_CLASS_UNKNOWN_NAMESPACE_ID*#FINDING_CLASS_FLOWRENSIC_JOB_BEHIND* FINDING_CLASS_SIZE_LIMIT_STOPPED*\x18FINDING_CLASS_OVER_LIMIT*%FINDING_CLASS_WORKFLOW_TASK_TIMED_OUT*,FINDING_CLASS_DEPLOY_ENFORCED_REPLAY_MISSING*,FINDING_CLASS_DEPLOY_ENFORCED_STAGES_MISSING*\x9e\x01\n" +
 	"\fFindingGroup\x12\x1d\n" +
 	"\x19FINDING_GROUP_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17FINDING_GROUP_WORKFLOWS\x10\x01\x12\x19\n" +
@@ -2911,7 +2799,7 @@ func file_flowrensic_v1_finding_proto_rawDescGZIP() []byte {
 }
 
 var file_flowrensic_v1_finding_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_flowrensic_v1_finding_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_flowrensic_v1_finding_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
 var file_flowrensic_v1_finding_proto_goTypes = []any{
 	(FindingClass)(0),                       // 0: flowrensic.v1.FindingClass
 	(FindingGroup)(0),                       // 1: flowrensic.v1.FindingGroup
@@ -2926,86 +2814,84 @@ var file_flowrensic_v1_finding_proto_goTypes = []any{
 	(*CountFindingGroupsRequest)(nil),       // 10: flowrensic.v1.CountFindingGroupsRequest
 	(*FindingGroupCount)(nil),               // 11: flowrensic.v1.FindingGroupCount
 	(*CountFindingGroupsResponse)(nil),      // 12: flowrensic.v1.CountFindingGroupsResponse
-	(*ExportFindingsRequest)(nil),           // 13: flowrensic.v1.ExportFindingsRequest
-	(*ExportFindingsResponse)(nil),          // 14: flowrensic.v1.ExportFindingsResponse
-	(*ListThresholdsRequest)(nil),           // 15: flowrensic.v1.ListThresholdsRequest
-	(*Threshold)(nil),                       // 16: flowrensic.v1.Threshold
-	(*ListThresholdsResponse)(nil),          // 17: flowrensic.v1.ListThresholdsResponse
-	(*GetFindingRequest)(nil),               // 18: flowrensic.v1.GetFindingRequest
-	(*GetFindingResponse)(nil),              // 19: flowrensic.v1.GetFindingResponse
-	(*ListFindingEpisodesRequest)(nil),      // 20: flowrensic.v1.ListFindingEpisodesRequest
-	(*ListFindingEpisodesResponse)(nil),     // 21: flowrensic.v1.ListFindingEpisodesResponse
-	(*ListFindingObservationsRequest)(nil),  // 22: flowrensic.v1.ListFindingObservationsRequest
-	(*ListFindingObservationsResponse)(nil), // 23: flowrensic.v1.ListFindingObservationsResponse
-	(*SilenceFindingRequest)(nil),           // 24: flowrensic.v1.SilenceFindingRequest
-	(*SilenceFindingResponse)(nil),          // 25: flowrensic.v1.SilenceFindingResponse
-	(*UnsilenceFindingRequest)(nil),         // 26: flowrensic.v1.UnsilenceFindingRequest
-	(*UnsilenceFindingResponse)(nil),        // 27: flowrensic.v1.UnsilenceFindingResponse
-	(*Alert)(nil),                           // 28: flowrensic.v1.Alert
-	(*ListAlertsRequest)(nil),               // 29: flowrensic.v1.ListAlertsRequest
-	(*ListAlertsResponse)(nil),              // 30: flowrensic.v1.ListAlertsResponse
-	nil,                                     // 31: flowrensic.v1.Finding.DetailsEntry
-	(*timestamppb.Timestamp)(nil),           // 32: google.protobuf.Timestamp
-	(*PageRequest)(nil),                     // 33: flowrensic.v1.PageRequest
-	(*PageResponse)(nil),                    // 34: flowrensic.v1.PageResponse
+	(*ListThresholdsRequest)(nil),           // 13: flowrensic.v1.ListThresholdsRequest
+	(*Threshold)(nil),                       // 14: flowrensic.v1.Threshold
+	(*ListThresholdsResponse)(nil),          // 15: flowrensic.v1.ListThresholdsResponse
+	(*GetFindingRequest)(nil),               // 16: flowrensic.v1.GetFindingRequest
+	(*GetFindingResponse)(nil),              // 17: flowrensic.v1.GetFindingResponse
+	(*ListFindingEpisodesRequest)(nil),      // 18: flowrensic.v1.ListFindingEpisodesRequest
+	(*ListFindingEpisodesResponse)(nil),     // 19: flowrensic.v1.ListFindingEpisodesResponse
+	(*ListFindingObservationsRequest)(nil),  // 20: flowrensic.v1.ListFindingObservationsRequest
+	(*ListFindingObservationsResponse)(nil), // 21: flowrensic.v1.ListFindingObservationsResponse
+	(*SilenceFindingRequest)(nil),           // 22: flowrensic.v1.SilenceFindingRequest
+	(*SilenceFindingResponse)(nil),          // 23: flowrensic.v1.SilenceFindingResponse
+	(*UnsilenceFindingRequest)(nil),         // 24: flowrensic.v1.UnsilenceFindingRequest
+	(*UnsilenceFindingResponse)(nil),        // 25: flowrensic.v1.UnsilenceFindingResponse
+	(*Alert)(nil),                           // 26: flowrensic.v1.Alert
+	(*ListAlertsRequest)(nil),               // 27: flowrensic.v1.ListAlertsRequest
+	(*ListAlertsResponse)(nil),              // 28: flowrensic.v1.ListAlertsResponse
+	nil,                                     // 29: flowrensic.v1.Evidence.DetailsEntry
+	nil,                                     // 30: flowrensic.v1.Finding.DetailsEntry
+	(*timestamppb.Timestamp)(nil),           // 31: google.protobuf.Timestamp
+	(*PageRequest)(nil),                     // 32: flowrensic.v1.PageRequest
+	(*PageResponse)(nil),                    // 33: flowrensic.v1.PageResponse
 }
 var file_flowrensic_v1_finding_proto_depIdxs = []int32{
-	32, // 0: flowrensic.v1.Evidence.at:type_name -> google.protobuf.Timestamp
-	32, // 1: flowrensic.v1.Evidence.last_seen_at:type_name -> google.protobuf.Timestamp
-	32, // 2: flowrensic.v1.Evidence.stopped_at:type_name -> google.protobuf.Timestamp
-	32, // 3: flowrensic.v1.FindingEpisode.started_at:type_name -> google.protobuf.Timestamp
-	32, // 4: flowrensic.v1.FindingEpisode.last_seen_at:type_name -> google.protobuf.Timestamp
-	32, // 5: flowrensic.v1.FindingEpisode.ended_at:type_name -> google.protobuf.Timestamp
-	0,  // 6: flowrensic.v1.Finding.class:type_name -> flowrensic.v1.FindingClass
-	2,  // 7: flowrensic.v1.Finding.severity:type_name -> flowrensic.v1.Severity
-	5,  // 8: flowrensic.v1.Finding.evidence:type_name -> flowrensic.v1.Evidence
-	32, // 9: flowrensic.v1.Finding.detected_at:type_name -> google.protobuf.Timestamp
-	31, // 10: flowrensic.v1.Finding.details:type_name -> flowrensic.v1.Finding.DetailsEntry
-	4,  // 11: flowrensic.v1.Finding.status:type_name -> flowrensic.v1.FindingStatus
-	32, // 12: flowrensic.v1.Finding.mistaken_at:type_name -> google.protobuf.Timestamp
-	3,  // 13: flowrensic.v1.Finding.rule_status:type_name -> flowrensic.v1.RuleStatus
-	6,  // 14: flowrensic.v1.Finding.episode:type_name -> flowrensic.v1.FindingEpisode
-	32, // 15: flowrensic.v1.Finding.first_seen_at:type_name -> google.protobuf.Timestamp
-	32, // 16: flowrensic.v1.Finding.last_seen_at:type_name -> google.protobuf.Timestamp
-	2,  // 17: flowrensic.v1.ListFindingsRequest.severity:type_name -> flowrensic.v1.Severity
-	0,  // 18: flowrensic.v1.ListFindingsRequest.class:type_name -> flowrensic.v1.FindingClass
-	4,  // 19: flowrensic.v1.ListFindingsRequest.status:type_name -> flowrensic.v1.FindingStatus
-	33, // 20: flowrensic.v1.ListFindingsRequest.page:type_name -> flowrensic.v1.PageRequest
-	1,  // 21: flowrensic.v1.ListFindingsRequest.group:type_name -> flowrensic.v1.FindingGroup
-	7,  // 22: flowrensic.v1.ListFindingsResponse.findings:type_name -> flowrensic.v1.Finding
-	34, // 23: flowrensic.v1.ListFindingsResponse.page:type_name -> flowrensic.v1.PageResponse
-	2,  // 24: flowrensic.v1.CountFindingGroupsRequest.severity:type_name -> flowrensic.v1.Severity
-	4,  // 25: flowrensic.v1.CountFindingGroupsRequest.status:type_name -> flowrensic.v1.FindingStatus
-	1,  // 26: flowrensic.v1.FindingGroupCount.group:type_name -> flowrensic.v1.FindingGroup
-	0,  // 27: flowrensic.v1.FindingGroupCount.classes:type_name -> flowrensic.v1.FindingClass
-	2,  // 28: flowrensic.v1.FindingGroupCount.worst:type_name -> flowrensic.v1.Severity
-	2,  // 29: flowrensic.v1.CountFindingGroupsResponse.worst:type_name -> flowrensic.v1.Severity
-	11, // 30: flowrensic.v1.CountFindingGroupsResponse.groups:type_name -> flowrensic.v1.FindingGroupCount
-	8,  // 31: flowrensic.v1.ExportFindingsRequest.list:type_name -> flowrensic.v1.ListFindingsRequest
-	34, // 32: flowrensic.v1.ExportFindingsResponse.page:type_name -> flowrensic.v1.PageResponse
-	0,  // 33: flowrensic.v1.Threshold.classes:type_name -> flowrensic.v1.FindingClass
-	16, // 34: flowrensic.v1.ListThresholdsResponse.thresholds:type_name -> flowrensic.v1.Threshold
-	33, // 35: flowrensic.v1.GetFindingRequest.runs_page:type_name -> flowrensic.v1.PageRequest
-	7,  // 36: flowrensic.v1.GetFindingResponse.finding:type_name -> flowrensic.v1.Finding
-	34, // 37: flowrensic.v1.GetFindingResponse.runs_page:type_name -> flowrensic.v1.PageResponse
-	33, // 38: flowrensic.v1.ListFindingEpisodesRequest.page:type_name -> flowrensic.v1.PageRequest
-	6,  // 39: flowrensic.v1.ListFindingEpisodesResponse.episodes:type_name -> flowrensic.v1.FindingEpisode
-	34, // 40: flowrensic.v1.ListFindingEpisodesResponse.page:type_name -> flowrensic.v1.PageResponse
-	33, // 41: flowrensic.v1.ListFindingObservationsRequest.page:type_name -> flowrensic.v1.PageRequest
-	5,  // 42: flowrensic.v1.ListFindingObservationsResponse.observations:type_name -> flowrensic.v1.Evidence
-	34, // 43: flowrensic.v1.ListFindingObservationsResponse.page:type_name -> flowrensic.v1.PageResponse
-	7,  // 44: flowrensic.v1.SilenceFindingResponse.finding:type_name -> flowrensic.v1.Finding
-	7,  // 45: flowrensic.v1.UnsilenceFindingResponse.finding:type_name -> flowrensic.v1.Finding
-	32, // 46: flowrensic.v1.Alert.raised_at:type_name -> google.protobuf.Timestamp
-	7,  // 47: flowrensic.v1.Alert.finding:type_name -> flowrensic.v1.Finding
-	33, // 48: flowrensic.v1.ListAlertsRequest.page:type_name -> flowrensic.v1.PageRequest
-	28, // 49: flowrensic.v1.ListAlertsResponse.alerts:type_name -> flowrensic.v1.Alert
-	34, // 50: flowrensic.v1.ListAlertsResponse.page:type_name -> flowrensic.v1.PageResponse
-	51, // [51:51] is the sub-list for method output_type
-	51, // [51:51] is the sub-list for method input_type
-	51, // [51:51] is the sub-list for extension type_name
-	51, // [51:51] is the sub-list for extension extendee
-	0,  // [0:51] is the sub-list for field type_name
+	31, // 0: flowrensic.v1.Evidence.at:type_name -> google.protobuf.Timestamp
+	31, // 1: flowrensic.v1.Evidence.last_seen_at:type_name -> google.protobuf.Timestamp
+	31, // 2: flowrensic.v1.Evidence.stopped_at:type_name -> google.protobuf.Timestamp
+	29, // 3: flowrensic.v1.Evidence.details:type_name -> flowrensic.v1.Evidence.DetailsEntry
+	31, // 4: flowrensic.v1.FindingEpisode.started_at:type_name -> google.protobuf.Timestamp
+	31, // 5: flowrensic.v1.FindingEpisode.last_seen_at:type_name -> google.protobuf.Timestamp
+	31, // 6: flowrensic.v1.FindingEpisode.ended_at:type_name -> google.protobuf.Timestamp
+	0,  // 7: flowrensic.v1.Finding.class:type_name -> flowrensic.v1.FindingClass
+	2,  // 8: flowrensic.v1.Finding.severity:type_name -> flowrensic.v1.Severity
+	5,  // 9: flowrensic.v1.Finding.evidence:type_name -> flowrensic.v1.Evidence
+	31, // 10: flowrensic.v1.Finding.detected_at:type_name -> google.protobuf.Timestamp
+	30, // 11: flowrensic.v1.Finding.details:type_name -> flowrensic.v1.Finding.DetailsEntry
+	4,  // 12: flowrensic.v1.Finding.status:type_name -> flowrensic.v1.FindingStatus
+	31, // 13: flowrensic.v1.Finding.mistaken_at:type_name -> google.protobuf.Timestamp
+	3,  // 14: flowrensic.v1.Finding.rule_status:type_name -> flowrensic.v1.RuleStatus
+	6,  // 15: flowrensic.v1.Finding.episode:type_name -> flowrensic.v1.FindingEpisode
+	31, // 16: flowrensic.v1.Finding.first_seen_at:type_name -> google.protobuf.Timestamp
+	31, // 17: flowrensic.v1.Finding.last_seen_at:type_name -> google.protobuf.Timestamp
+	2,  // 18: flowrensic.v1.ListFindingsRequest.severity:type_name -> flowrensic.v1.Severity
+	0,  // 19: flowrensic.v1.ListFindingsRequest.class:type_name -> flowrensic.v1.FindingClass
+	4,  // 20: flowrensic.v1.ListFindingsRequest.status:type_name -> flowrensic.v1.FindingStatus
+	32, // 21: flowrensic.v1.ListFindingsRequest.page:type_name -> flowrensic.v1.PageRequest
+	1,  // 22: flowrensic.v1.ListFindingsRequest.group:type_name -> flowrensic.v1.FindingGroup
+	7,  // 23: flowrensic.v1.ListFindingsResponse.findings:type_name -> flowrensic.v1.Finding
+	33, // 24: flowrensic.v1.ListFindingsResponse.page:type_name -> flowrensic.v1.PageResponse
+	2,  // 25: flowrensic.v1.CountFindingGroupsRequest.severity:type_name -> flowrensic.v1.Severity
+	4,  // 26: flowrensic.v1.CountFindingGroupsRequest.status:type_name -> flowrensic.v1.FindingStatus
+	1,  // 27: flowrensic.v1.FindingGroupCount.group:type_name -> flowrensic.v1.FindingGroup
+	0,  // 28: flowrensic.v1.FindingGroupCount.classes:type_name -> flowrensic.v1.FindingClass
+	2,  // 29: flowrensic.v1.FindingGroupCount.worst:type_name -> flowrensic.v1.Severity
+	2,  // 30: flowrensic.v1.CountFindingGroupsResponse.worst:type_name -> flowrensic.v1.Severity
+	11, // 31: flowrensic.v1.CountFindingGroupsResponse.groups:type_name -> flowrensic.v1.FindingGroupCount
+	0,  // 32: flowrensic.v1.Threshold.classes:type_name -> flowrensic.v1.FindingClass
+	14, // 33: flowrensic.v1.ListThresholdsResponse.thresholds:type_name -> flowrensic.v1.Threshold
+	32, // 34: flowrensic.v1.GetFindingRequest.runs_page:type_name -> flowrensic.v1.PageRequest
+	7,  // 35: flowrensic.v1.GetFindingResponse.finding:type_name -> flowrensic.v1.Finding
+	33, // 36: flowrensic.v1.GetFindingResponse.runs_page:type_name -> flowrensic.v1.PageResponse
+	32, // 37: flowrensic.v1.ListFindingEpisodesRequest.page:type_name -> flowrensic.v1.PageRequest
+	6,  // 38: flowrensic.v1.ListFindingEpisodesResponse.episodes:type_name -> flowrensic.v1.FindingEpisode
+	33, // 39: flowrensic.v1.ListFindingEpisodesResponse.page:type_name -> flowrensic.v1.PageResponse
+	32, // 40: flowrensic.v1.ListFindingObservationsRequest.page:type_name -> flowrensic.v1.PageRequest
+	5,  // 41: flowrensic.v1.ListFindingObservationsResponse.observations:type_name -> flowrensic.v1.Evidence
+	33, // 42: flowrensic.v1.ListFindingObservationsResponse.page:type_name -> flowrensic.v1.PageResponse
+	7,  // 43: flowrensic.v1.SilenceFindingResponse.finding:type_name -> flowrensic.v1.Finding
+	7,  // 44: flowrensic.v1.UnsilenceFindingResponse.finding:type_name -> flowrensic.v1.Finding
+	31, // 45: flowrensic.v1.Alert.raised_at:type_name -> google.protobuf.Timestamp
+	7,  // 46: flowrensic.v1.Alert.finding:type_name -> flowrensic.v1.Finding
+	32, // 47: flowrensic.v1.ListAlertsRequest.page:type_name -> flowrensic.v1.PageRequest
+	26, // 48: flowrensic.v1.ListAlertsResponse.alerts:type_name -> flowrensic.v1.Alert
+	33, // 49: flowrensic.v1.ListAlertsResponse.page:type_name -> flowrensic.v1.PageResponse
+	50, // [50:50] is the sub-list for method output_type
+	50, // [50:50] is the sub-list for method input_type
+	50, // [50:50] is the sub-list for extension type_name
+	50, // [50:50] is the sub-list for extension extendee
+	0,  // [0:50] is the sub-list for field type_name
 }
 
 func init() { file_flowrensic_v1_finding_proto_init() }
@@ -3020,7 +2906,7 @@ func file_flowrensic_v1_finding_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_flowrensic_v1_finding_proto_rawDesc), len(file_flowrensic_v1_finding_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   27,
+			NumMessages:   26,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
